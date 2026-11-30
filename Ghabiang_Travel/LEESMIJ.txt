@@ -1,0 +1,13 @@
+Ghabiang Travel – websiteproject
+
+1_Brandboek
+   Brandboek_Ghabiang_Travel.dc.html + support.js
+   Laat beide bestanden in dezelfde map staan en open het .html-bestand in Chrome.
+   Een internetverbinding is nodig (lettertypes en React worden online geladen).
+
+2_Website_voorbeeld
+   index.html – conceptwebsite. Dubbelklik om te openen in de browser.
+   Gele labels "controleren" = info die de klant nog moet bevestigen.
+
+3_Plan_van_aanpak
+   Plan van aanpak voor de stagiair (1 week, alleen frontend).

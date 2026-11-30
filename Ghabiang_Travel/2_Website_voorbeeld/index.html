@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghabiang Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* VOICE: warm, eerlijk, rustig — een familiebedrijf aan de balie, sinds 1994
+   IDEA: de reismap die je meekrijgt aan de balie: helder, persoonlijk, alles op één plek
+   PICTURE: Paramaribo-scène (houten gevel, palm, rivier, vliegtuig) in de hero
+   COLOUR and TYPE: brandboek v1.0 — jungle, hibiscus, goud op zand; Bricolage Grotesque + Figtree
+   LAYOUT: vaste header, pagina's via #hash, bands op volle breedte, max 1240px inhoud */
+    :root {
+      color-scheme: light;
+      --jungle: #1F5C45;
+      --jungle-d: #174634;
+      --hib: #B4361F;
+      --hib-d: #982B18;
+      --goud: #E3A72F;
+      --blad: #3E8A63;
+      --mint: #E4EFE8;
+      --zand: #F6F3EC;
+      --ink: #1B2822;
+      --lei: #55635B;
+      --lijn: #D9DFD8
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    html {
+      scroll-padding-top: 90px
+    }
+
+    body {
+      margin: 0;
+      background: var(--zand);
+      color: var(--ink);
+      font: 17px/1.6 Figtree, Arial, Helvetica, sans-serif;
+      overflow-x: clip
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Bricolage Grotesque', Arial, sans-serif;
+      line-height: 1.08;
+      margin: 0;
+      text-wrap: balance;
+      letter-spacing: -.01em
+    }
+
+    h1 {
+      font-size: clamp(36px, 5.2vw, 56px);
+      font-weight: 800
+    }
+
+    h2 {
+      font-size: clamp(30px, 3.8vw, 40px);
+      font-weight: 800
+    }
+
+    h3 {
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 700
+    }
+
+    h4 {
+      font-size: 20px;
+      font-weight: 700
+    }
+
+    p {
+      margin: 0
+    }
+
+    a {
+      color: var(--jungle)
+    }
+
+    a:hover {
+      color: var(--hib)
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto
+    }
+
+    .band {
+      padding: clamp(48px, 7vw, 96px) max(5vw, 16px)
+    }
+
+    .lead {
+      font-size: 19px;
+      color: var(--lei);
+      max-width: 680px
+    }
+
+    .kicker {
+      font-weight: 700;
+      color: var(--hib);
+      font-size: 15px;
+      margin-bottom: 8px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 26px;
+      border-radius: 14px;
+      font: 700 17px Figtree, Arial, sans-serif;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background .15s
+    }
+
+    .btn.r {
+      background: var(--hib);
+      color: #fff
+    }
+
+    .btn.r:hover {
+      background: var(--hib-d);
+      color: #fff
+    }
+
+    .btn.g {
+      background: var(--jungle);
+      color: #fff
+    }
+
+    .btn.g:hover {
+      background: var(--jungle-d);
+      color: #fff
+    }
+
+    .btn.o {
+      background: transparent;
+      color: var(--jungle);
+      border-color: var(--jungle)
+    }
+
+    .btn.o:hover {
+      background: var(--mint)
+    }
+
+    .btn.w {
+      background: transparent;
+      color: #fff;
+      border-color: #fff
+    }
+
+    .btn.w:hover {
+      background: rgba(255, 255, 255, .12);
+      color: #fff
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--goud);
+      outline-offset: 2px
+    }
+
+    .tag {
+      display: inline-block;
+      font: 800 13px Figtree, sans-serif;
+      letter-spacing: .06em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase
+    }
+
+    .t-r {
+      background: var(--hib);
+      color: #fff
+    }
+
+    .t-g {
+      background: var(--goud);
+      color: var(--ink)
+    }
+
+    .t-j {
+      background: var(--jungle);
+      color: #fff
+    }
+
+    .check {
+      background: var(--goud);
+      color: var(--ink);
+      font: 600 12.5px Figtree, sans-serif;
+      padding: 1px 8px;
+      border-radius: 4px;
+      white-space: nowrap
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--lijn);
+      border-radius: 20px;
+      padding: 28px
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr))
+    }
+
+    .g2 {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr))
+    }
+
+    .ico {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: var(--jungle)
+    }
+
+    .ico svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    ul.ok {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0
+    }
+
+    ul.ok li {
+      padding-left: 28px;
+      position: relative;
+      margin: 6px 0
+    }
+
+    ul.ok li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: .45em;
+      width: 12px;
+      height: 7px;
+      border-left: 2.5px solid var(--blad);
+      border-bottom: 2.5px solid var(--blad);
+      transform: rotate(-45deg)
+    }
+
+    /* header */
+    .top {
+      background: var(--jungle);
+      color: #E4EFE8;
+      font-size: 14px;
+      padding: 8px max(5vw, 16px)
+    }
+
+    .top .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+      justify-content: space-between
+    }
+
+    .top a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fff;
+      border-bottom: 1px solid var(--lijn)
+    }
+
+    header .wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px 28px;
+      padding: 14px max(5vw, 16px);
+      flex-wrap: wrap
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none
+    }
+
+    .tile {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--jungle);
+      color: #fff;
+      font: 800 32px/48px 'Bricolage Grotesque', sans-serif;
+      text-align: center;
+      position: relative;
+      flex: none
+    }
+
+    .tile i {
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      background: var(--goud);
+      clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)
+    }
+
+    .wm b {
+      display: block;
+      font: 800 26px/1 'Bricolage Grotesque', sans-serif;
+      color: var(--jungle)
+    }
+
+    .wm small {
+      display: block;
+      font: 700 11px Figtree, sans-serif;
+      letter-spacing: .32em;
+      color: var(--hib);
+      margin-top: 4px
+    }
+
+    nav.main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      flex: 1
+    }
+
+    nav.main a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 10px;
+      min-height: 44px;
+      display: flex;
+      align-items: center
+    }
+
+    nav.main a:hover {
+      background: var(--mint);
+      color: var(--jungle)
+    }
+
+    nav.main a.on {
+      color: var(--jungle);
+      background: var(--mint)
+    }
+
+    .hcta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .menu {
+      display: none;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 2px solid var(--jungle);
+      background: #fff;
+      color: var(--jungle);
+      font: 700 16px Figtree, sans-serif
+    }
+
+    @media(max-width:980px) {
+      .menu {
+        display: inline-flex;
+        align-items: center;
+        margin-left: auto
+      }
+
+      nav.main {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column
+      }
+
+      nav.main.open {
+        display: flex
+      }
+
+      .hcta {
+        flex-basis: 100%
+      }
+
+      .hcta .btn {
+        flex: 1
+      }
+    }
+
+    /* hero */
+    .hero {
+      background: var(--jungle);
+      color: #fff;
+      padding: clamp(40px, 6vw, 80px) max(5vw, 16px)
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center
+    }
+
+    .hero p.sub {
+      font-size: 20px;
+      margin: 20px 0 28px;
+      color: #E4EFE8;
+      max-width: 560px
+    }
+
+    .scene {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 24px
+    }
+
+    @media(max-width:860px) {
+      .hero .wrap {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .quick {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+      align-items: end;
+      margin-top: 8px
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 15px;
+      display: block
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 6px;
+      border: 1.5px solid #8A978F;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font: 400 17px Figtree, sans-serif;
+      color: var(--ink);
+      background: #fff
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border: 2px solid var(--jungle);
+      box-shadow: 0 0 0 3px var(--goud)
+    }
+
+    /* trust */
+    .trust {
+      background: #fff;
+      border-bottom: 1px solid var(--lijn);
+      padding: 24px max(5vw, 16px)
+    }
+
+    .trust .wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 16px
+    }
+
+    .trust b {
+      font: 800 22px 'Bricolage Grotesque', sans-serif;
+      color: var(--jungle);
+      display: block
+    }
+
+    .trust span {
+      font-size: 15px;
+      color: var(--lei)
+    }
+
+    .svc {
+      text-decoration: none;
+      color: var(--ink);
+      display: block;
+      transition: transform .15s, box-shadow .15s
+    }
+
+    .svc:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 16px rgba(27, 40, 34, .08);
+      color: var(--ink)
+    }
+
+    .svc p {
+      color: var(--lei);
+      font-size: 16px;
+      margin-top: 6px
+    }
+
+    .steps {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      counter-reset: s
+    }
+
+    .step {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      position: relative
+    }
+
+    .step::before {
+      counter-increment: s;
+      content: counter(s);
+      display: flex;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--goud);
+      color: var(--ink);
+      font: 800 22px/44px 'Bricolage Grotesque', sans-serif;
+      justify-content: center;
+      margin-bottom: 14px
+    }
+
+    .motto {
+      background: var(--jungle);
+      color: #fff;
+      border-radius: 24px;
+      padding: clamp(28px, 4vw, 48px);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .motto q {
+      font: 800 clamp(26px, 3.6vw, 44px)/1.1 'Bricolage Grotesque', sans-serif;
+      quotes: "“" "”"
+    }
+
+    .deal {
+      background: #fff;
+      border: 1px solid var(--lijn);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(27, 40, 34, .06)
+    }
+
+    .deal .ph {
+      height: 150px;
+      position: relative
+    }
+
+    .deal .ph .tag {
+      position: absolute;
+      left: 14px;
+      top: 14px
+    }
+
+    .deal .bd {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1
+    }
+
+    .deal .meta {
+      font-size: 15px;
+      color: var(--lei)
+    }
+
+    .deal .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 14px;
+      flex-wrap: wrap
+    }
+
+    .price {
+      font: 800 24px 'Bricolage Grotesque', sans-serif;
+      color: var(--hib);
+      white-space: nowrap
+    }
+
+    details {
+      background: #fff;
+      border: 1px solid var(--lijn);
+      border-radius: 16px;
+      padding: 0 22px;
+      margin-bottom: 10px
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 18px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 12px
+    }
+
+    summary::after {
+      content: "+";
+      margin-left: auto;
+      font: 800 26px 'Bricolage Grotesque';
+      color: var(--jungle)
+    }
+
+    details[open] summary::after {
+      content: "–"
+    }
+
+    details p {
+      padding: 0 0 20px;
+      color: var(--lei)
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      font-size: 16px
+    }
+
+    th {
+      background: var(--jungle);
+      color: #fff;
+      text-align: left;
+      padding: 14px 16px;
+      font-weight: 700
+    }
+
+    td {
+      padding: 14px 16px;
+      border-top: 1px solid var(--lijn);
+      vertical-align: top
+    }
+
+    td.n,
+    th.n {
+      text-align: right;
+      white-space: nowrap
+    }
+
+    .scroll {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--lijn)
+    }
+
+    .note {
+      font-size: 14px;
+      color: var(--lei);
+      margin-top: 12px
+    }
+
+    .pagehead {
+      background: var(--mint);
+      padding: clamp(40px, 6vw, 72px) max(5vw, 16px)
+    }
+
+    .crumb {
+      font-size: 15px;
+      margin-bottom: 12px
+    }
+
+    footer {
+      background: var(--ink);
+      color: #D3E4DA;
+      padding: 56px max(5vw, 16px) 32px;
+      font-size: 15px
+    }
+
+    footer .cols {
+      display: grid;
+      gap: 32px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr))
+    }
+
+    footer a {
+      color: #fff
+    }
+
+    footer h4 {
+      color: #fff;
+      margin-bottom: 12px;
+      font-size: 18px
+    }
+
+    footer .bottom {
+      border-top: 1px solid #34463D;
+      margin-top: 40px;
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      justify-content: space-between;
+      color: #A9BBB1
+    }
+
+    .wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      height: 60px;
+      border-radius: 999px;
+      background: var(--jungle);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 22px 0 10px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(27, 40, 34, .25)
+    }
+
+    .wa:hover {
+      background: var(--jungle-d);
+      color: #fff
+    }
+
+    .wa span.c {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--jungle);
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .wa svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    @media(max-width:600px) {
+      .wa .t {
+        display: none
+      }
+
+      .wa {
+        padding: 0 9px
+      }
+    }
+
+    .concept {
+      background: var(--goud);
+      color: var(--ink);
+      font-size: 14px;
+      text-align: center;
+      padding: 6px 16px
+    }
+
+    .page {
+      display: none
+    }
+
+    .page.on {
+      display: block
+    }
+
+    .form {
+      max-width: 760px
+    }
+
+    .fstep {
+      background: #fff;
+      border: 1px solid var(--lijn);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 20px
+    }
+
+    .fstep h3 {
+      margin-bottom: 18px
+    }
+
+    .frow {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      margin-bottom: 16px
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px
+    }
+
+    .chips label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--lijn);
+      border-radius: 999px;
+      padding: 0 16px;
+      min-height: 46px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fff
+    }
+
+    .chips input {
+      width: 20px;
+      height: 20px;
+      min-height: 0;
+      margin: 0;
+      accent-color: var(--jungle)
+    }
+
+    .chips label:has(input:checked) {
+      border-color: var(--jungle);
+      background: var(--mint)
+    }
+
+    .err {
+      color: var(--hib);
+      font-size: 14px;
+      font-weight: 600;
+      display: none
+    }
+
+    .bad .err {
+      display: block
+    }
+
+    .bad input {
+      border: 2px solid var(--hib)
+    }
+
+    .done {
+      background: var(--mint);
+      border-radius: 20px;
+      padding: 28px;
+      display: none
+    }
+
+    .done.on {
+      display: block
+    }
+
+    pre.out {
+      background: #fff;
+      border: 1px solid var(--lijn);
+      border-radius: 12px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font: 15px/1.5 Figtree, sans-serif
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+
+    @keyframes fly {
+      from {
+        transform: translateX(-30px)
+      }
+
+      to {
+        transform: translateX(30px)
+      }
+    }
+
+    .plane {
+      animation: fly 6s ease-in-out infinite alternate
+    }
+  </style>
+</head>
+
+<body>
+  <div class="concept">Concept volgens brandboek v1.0 — punten met <span class="check">controleren</span> moeten nog
+    door Ghabiang Travel worden bevestigd.</div>
+  <div class="top">
+    <div class="wrap"><span>Sinds 1994 · Annie Romeinplein 50, Amsterdam Zuidoost</span><span>Bel <a
+          href="tel:+31206002024">020-6002024</a> · App <a href="https://wa.me/31631952199">06-31952199</a> <span
+          class="check">controleren</span></span></div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#home" aria-label="Ghabiang Travel, naar de homepage"><span
+          class="tile">G<i></i></span><span class="wm"><b>Ghabiang</b><small>TRAVEL · SINDS 1994</small></span></a>
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="main" id="nav" aria-label="Hoofdmenu">
+        <a href="#home">Home</a><a href="#reizen">Reizen</a><a href="#tours">Tours</a><a href="#suriname">Suriname &amp;
+          visum</a><a href="#diensten">Diensten</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="hcta"><a class="btn r" href="#offerte">Offerte aanvragen</a></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="page" id="p-home">
+      <div class="hero">
+        <div class="wrap">
+          <div>
+            <h1>Naar Suriname? Wij regelen het persoonlijk.</h1>
+            <p class="sub">Vliegtickets, hotels, tours en hulp bij visum en Entree Fee. All-in tarieven, offerte binnen
+              24 uur en een kantoor waar u gewoon binnen kunt lopen.</p>
+            <form class="quick" id="quick">
+              <label>Van<select id="qFrom">
+                  <option>Amsterdam</option>
+                  <option>Paramaribo</option>
+                </select></label>
+              <label>Naar<select id="qTo">
+                  <option>Paramaribo</option>
+                  <option>Amsterdam</option>
+                  <option>Curaçao</option>
+                  <option>Aruba</option>
+                  <option>Andere bestemming</option>
+                </select></label>
+              <label>Vertrek<input type="date" id="qDate"></label>
+              <label>Personen<input type="number" id="qPax" min="1" value="2"></label>
+              <button class="btn r" type="submit">Offerte aanvragen</button>
+            </form>
+          </div>
+          <svg class="scene" viewBox="0 0 600 440" role="img"
+            aria-label="Illustratie van een houten koloniaal huis in Paramaribo met palmbomen aan de rivier en een vliegtuig in de lucht">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F6E3B8" />
+                <stop offset="1" stop-color="#F6F3EC" />
+              </linearGradient>
+              <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7A9B8A" />
+                <stop offset="1" stop-color="#4F7A66" />
+              </linearGradient>
+              <g id="palm">
+                <path d="M0 0 C4 -40 2 -80 8 -120" stroke="#6B4E2E" stroke-width="7" fill="none" />
+                <g fill="#2B7058">
+                  <ellipse cx="8" cy="-120" rx="44" ry="10" transform="rotate(-25 8 -120)" />
+                  <ellipse cx="8" cy="-120" rx="44" ry="10" transform="rotate(25 8 -120)" />
+                  <ellipse cx="8" cy="-120" rx="40" ry="9" transform="rotate(-70 8 -120)" />
+                  <ellipse cx="8" cy="-120" rx="40" ry="9" transform="rotate(70 8 -120)" />
+                </g>
+              </g>
+            </defs>
+            <rect width="600" height="440" fill="url(#sky)" />
+            <circle cx="470" cy="110" r="52" fill="#E3A72F" opacity=".9" />
+            <g class="plane">
+              <path
+                d="M120 92 l70 -6 l22 -18 h10 l-10 20 l40 -3 l12 -10 h7 l-6 12 l-6 8 l-56 5 l-20 20 h-10 l8 -18 l-58 5z"
+                fill="#1F5C45" />
+            </g>
+            <path d="M0 300 Q150 270 300 290 T600 280 V440 H0z" fill="#3E8A63" />
+            <rect x="0" y="350" width="600" height="90" fill="url(#riv)" />
+            <path d="M40 380 h120 M260 400 h90 M430 372 h110" stroke="#E4EFE8" stroke-width="3" stroke-linecap="round"
+              opacity=".6" />
+            <path d="M180 400 q40 18 90 0 l-10 12 h-70z" fill="#6B4E2E" />
+            <g>
+              <polygon points="210,170 380,170 400,215 190,215" fill="#B4361F" />
+              <polygon points="215,175 375,175 390,208 200,208" fill="#C9472F" />
+              <rect x="200" y="215" width="190" height="130" fill="#FFFFFF" />
+              <rect x="200" y="338" width="190" height="10" fill="#D9DFD8" />
+              <g fill="#1F5C45">
+                <rect x="220" y="232" width="30" height="40" rx="2" />
+                <rect x="280" y="232" width="30" height="40" rx="2" />
+                <rect x="340" y="232" width="30" height="40" rx="2" />
+                <rect x="220" y="290" width="30" height="40" rx="2" />
+                <rect x="340" y="290" width="30" height="40" rx="2" />
+                <rect x="280" y="288" width="30" height="57" rx="2" />
+              </g>
+              <path d="M200 280 h190" stroke="#D9DFD8" stroke-width="4" />
+              <polygon points="265,170 325,170 295,140" fill="#982B18" />
+            </g>
+            <use href="#palm" transform="translate(120 348)" />
+            <use href="#palm" transform="translate(450 352) scale(1.15)" />
+            <use href="#palm" transform="translate(520 345) scale(.8)" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="trust">
+        <div class="wrap">
+          <div><b>Sinds 1994</b><span>Meer dan 30 jaar specialist in Suriname en de Antillen</span></div>
+          <div><b>Binnen 24 uur</b><span>Mail uw reisplannen, u krijgt binnen een dag een offerte</span></div>
+          <div><b>All-in tarieven</b><span>Ticket, belastingen en toeslagen inbegrepen</span></div>
+          <div><b>Loop binnen</b><span>Persoonlijk advies aan de balie in Amsterdam Zuidoost</span></div>
+        </div>
+      </div>
+
+      <section class="band">
+        <div class="wrap">
+          <div class="kicker">Wat wij voor u regelen</div>
+          <h2>Alles voor uw reis, onder één dak</h2>
+          <div class="grid" style="margin-top:32px" id="svcGrid"></div>
+        </div>
+      </section>
+
+      <section class="band" style="background:var(--mint)">
+        <div class="wrap">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px">
+            <div>
+              <div class="kicker">Acties en lastminutes</div>
+              <h2>Actuele aanbiedingen</h2>
+            </div><a class="btn o" href="#offerte">Vraag de actuele prijs</a>
+          </div>
+          <p class="note">Actieprijzen veranderen vaak en zijn beperkt beschikbaar. In vakantieperiodes zijn er meestal
+            geen acties. <span class="check">controleren: actuele acties aanleveren</span></p>
+          <div class="grid" style="margin-top:24px" id="deals"></div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <div class="kicker">Zo werkt het</div>
+          <h2>In drie stappen op reis</h2>
+          <div class="steps" style="margin-top:32px">
+            <div class="step">
+              <h4>Vertel ons uw plannen</h4>
+              <p style="color:var(--lei);margin-top:6px">Via het formulier, per mail, WhatsApp of gewoon aan de balie.
+                Waar wilt u heen, wanneer en met hoeveel personen?</p>
+            </div>
+            <div class="step">
+              <h4>Offerte binnen 24 uur</h4>
+              <p style="color:var(--lei);margin-top:6px">U krijgt een all-in voorstel. Is een vlucht vol, dan zeggen wij
+                eerlijk of een wachtlijst kans maakt.</p>
+            </div>
+            <div class="step">
+              <h4>Reserveren en vertrekken</h4>
+              <p style="color:var(--lei);margin-top:6px">Wij bevestigen telefonisch en houden u op de hoogte als er iets
+                verandert aan uw reis.</p>
+            </div>
+          </div>
+          <div class="motto" style="margin-top:48px"><q>Wij beloven alleen wat wij waar kunnen maken!</q><a
+              class="btn w" href="#contact">Kom langs op kantoor</a></div>
+        </div>
+      </section>
+
+      <section class="band" style="background:#fff">
+        <div class="wrap g2" style="align-items:start">
+          <div>
+            <div class="kicker">Ontdek het binnenland</div>
+            <h2>Tours door Suriname</h2>
+            <p class="lead" style="margin-top:14px">Van een dagtocht naar Brownsberg tot acht dagen Kabalebo of
+              Kasikasima. Met transport, verblijf, maaltijden en een gids. Ook te combineren met een pakketreis.</p><a
+              class="btn g" href="#tours" style="margin-top:24px">Bekijk alle tours</a>
+          </div>
+          <div class="grid" id="tourTeaser"></div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap" style="max-width:900px">
+          <div class="kicker">Veelgestelde vragen</div>
+          <h2 style="margin-bottom:24px">Goed om te weten</h2>
+          <div id="faq"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- REIZEN -->
+    <section class="page" id="p-reizen">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Reizen</div>
+          <h1>Reizen naar Suriname en de regio</h1>
+          <p class="lead" style="margin-top:14px">Losse tickets, complete pakketreizen of een groepsreis op maat. Wij
+            stellen het samen zoals u het wilt.</p>
+        </div>
+      </div>
+      <section class="band">
+        <div class="wrap">
+          <h2>Vliegtickets</h2>
+          <div class="g2" style="margin-top:24px">
+            <div class="card">
+              <h3>Van Nederland naar Suriname</h3>
+              <p style="color:var(--lei);margin-top:8px">Retourtickets Amsterdam – Paramaribo met KLM en SLM. Altijd
+                all-in: ticket, luchthavenbelasting, brandstoftoeslag en reserveringskosten.</p><a class="btn r"
+                href="#offerte" style="margin-top:20px">Vraag een ticketprijs</a>
+            </div>
+            <div class="card">
+              <h3>Van Suriname naar Nederland</h3>
+              <p style="color:var(--lei);margin-top:8px">Familie of vrienden naar Nederland halen? Wij boeken het ticket
+                en helpen bij het visum en de reisverzekering.</p><a class="btn o" href="#suriname"
+                style="margin-top:20px">Lees over het visum</a>
+            </div>
+          </div>
+          <h2 style="margin-top:72px">Pakketreizen</h2>
+          <p class="lead" style="margin-top:10px">Vlucht, verblijf en één of meer tours in het binnenland. Kies uw type
+            verblijf.</p>
+          <div class="grid" style="margin-top:24px">
+            <div class="card"><span class="tag t-j">Pakket A</span>
+              <h3 style="margin-top:14px">Hotel</h3>
+              <p style="color:var(--lei);margin-top:6px">Keuze uit drie hotels van minimaal 3 sterren.</p>
+            </div>
+            <div class="card"><span class="tag t-j">Pakket B</span>
+              <h3 style="margin-top:14px">Appartement</h3>
+              <p style="color:var(--lei);margin-top:6px">Meer ruimte en eigen keuken, ideaal voor een langer verblijf.
+              </p>
+            </div>
+            <div class="card"><span class="tag t-j">Pakket C</span>
+              <h3 style="margin-top:14px">Vakantiehuis</h3>
+              <p style="color:var(--lei);margin-top:6px">Een eigen huis voor het hele gezin.</p>
+            </div>
+          </div>
+          <div class="card" style="margin-top:20px">
+            <h4>Uitstapje in de regio</h4>
+            <p style="color:var(--lei);margin-top:6px">Tijdens uw verblijf kunt u ook naar Curaçao, Aruba, Trinidad of
+              Belém. Een reisverzekering is verplicht bij het boeken van een tour. Buiten het laagseizoen of als de
+              goedkoopste klasse vol is, gelden toeslagen. <span class="check">controleren: actuele prijzen</span></p>
+          </div>
+          <h2 style="margin-top:72px">Groepsreizen en themareizen</h2>
+          <div class="g2" style="margin-top:24px">
+            <div class="card">
+              <p>Het hele jaar door, op data die u kiest. Een standaardreis heeft 6 hotelovernachtingen, te combineren
+                met:</p>
+              <ul class="ok">
+                <li>Stadstour Paramaribo</li>
+                <li>Galibi met oversteek naar Frans-Guyana</li>
+                <li>Nickerie met Vogelparadijs Bigipan</li>
+                <li>Plantagetour per boot in Commewijne</li>
+                <li>Overbridge en Jodensavanne</li>
+                <li>Binnenlandtour: stroomversnellingen, sula's en marroncultuur</li>
+              </ul>
+            </div>
+            <div class="card" style="background:var(--jungle);color:#fff;border:0">
+              <h3>Themareis op maat</h3>
+              <p style="margin-top:10px;color:#E4EFE8">Voor beroepsgroepen die collega's in Suriname willen ontmoeten,
+                kennis willen delen of samenwerken. Wij stellen het programma samen met u op.</p><a class="btn r"
+                href="#offerte" style="margin-top:24px">Groep aanmelden</a>
+            </div>
+          </div>
+          <h2 style="margin-top:72px">Hotels en vakantiehuizen</h2>
+          <p class="lead" style="margin-top:10px">Alleen een verblijf nodig? Wij reserveren hotels, appartementen en
+            vakantiehuizen in Suriname. Vertel ons uw wensen en budget.</p>
+          <a class="btn g" href="#offerte" style="margin-top:20px">Verblijf aanvragen</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- TOURS -->
+    <section class="page" id="p-tours">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Tours</div>
+          <h1>Binnenlandse trips in Suriname</h1>
+          <p class="lead" style="margin-top:14px">Regenwoud, rivieren, stroomversnellingen en marrondorpen. Bijna alle
+            tours zijn inclusief transport, verblijf, maaltijden, frisdrank en een Nederlandstalige gids.</p>
+        </div>
+      </div>
+      <section class="band">
+        <div class="wrap">
+          <div class="scroll">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Tour</th>
+                  <th>Gebied</th>
+                  <th>Duur</th>
+                  <th>Bijzonder</th>
+                </tr>
+              </thead>
+              <tbody id="tourRows"></tbody>
+            </table>
+          </div>
+          <p class="note">Prijzen per persoon op aanvraag: de tarieven op de huidige website zijn van 2011. <span
+              class="check">controleren: actuele tarieven en touroperators</span> Tours met vertrek vanaf luchthaven
+            Zorg en Hoop. Een reisverzekering is verplicht.</p>
+          <div class="motto" style="margin-top:40px">
+            <div>
+              <h3>Twijfelt u welke tour bij u past?</h3>
+              <p style="margin-top:8px;color:#E4EFE8">Wij combineren tours ook met elkaar, bijvoorbeeld Awarradam met
+                Palumeu, of Jaw Jaw met Kumalu.</p>
+            </div><a class="btn r" href="#offerte">Vraag advies</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- SURINAME -->
+    <section class="page" id="p-suriname">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Suriname &amp; visum</div>
+          <h1>Visum en Entree Fee</h1>
+          <p class="lead" style="margin-top:14px">Familie uit Suriname naar Nederland halen, of zelf naar Suriname? Wij
+            begeleiden de aanvraag. Een kleine fout of weglating leidt snel tot afwijzing, dus laat het ons controleren.
+          </p>
+        </div>
+      </div>
+      <section class="band">
+        <div class="wrap">
+          <h2>Visum voor reizigers uit Suriname</h2>
+          <div class="steps" style="margin-top:28px">
+            <div class="step">
+              <h4>Referent in Nederland</h4>
+              <p style="color:var(--lei);margin-top:6px">Haalt een garantie- of uitnodigingsbrief bij de gemeente en
+                laat die daar legaliseren.</p>
+            </div>
+            <div class="step">
+              <h4>Documenten opsturen</h4>
+              <p style="color:var(--lei);margin-top:6px">De referent stuurt de brief, 3 recente loonstroken, kopie
+                paspoort en werkgeversverklaring naar Suriname. Stuur ook de gereserveerde reis en polis mee.</p>
+            </div>
+            <div class="step">
+              <h4>Aanvraag in Suriname</h4>
+              <p style="color:var(--lei);margin-top:6px">De aanvrager dient alles in, met eigen documenten. Begeleiding
+                raden wij sterk aan, zeker bij een eerste aanvraag.</p>
+            </div>
+          </div>
+          <div class="g2" style="margin-top:40px">
+            <div class="card">
+              <h3>Van de referent (Nederland)</h3>
+              <ul class="ok">
+                <li>Gelegaliseerde originele garantie- of uitnodigingsbrief</li>
+                <li>3 recente loonstroken</li>
+                <li>Kopie paspoort</li>
+                <li>Werkgeversverklaring</li>
+              </ul>
+              <p class="note">Minimum inkomen referent: de huidige site noemt zowel € 1.510 bruto als € 1.200 netto per
+                maand. <span class="check">controleren</span></p>
+            </div>
+            <div class="card">
+              <h3>Van de aanvrager (Suriname)</h3>
+              <ul class="ok">
+                <li>2 pasfoto's en ID-kaart</li>
+                <li>Kopie familieboek (of van de ouders)</li>
+                <li>Geldig paspoort plus kopie pagina 2 t/m 9</li>
+                <li>Afhankelijk van situatie: werkgeversverklaring, KKF-uittreksel, schoolverklaring of vervoers- of
+                  concessiedocument</li>
+              </ul>
+            </div>
+          </div>
+          <h3 style="margin-top:48px;margin-bottom:16px">Kosten <span class="check">indicatief – controleren</span></h3>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Onderdeel</th>
+                  <th class="n">Prijs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Visumleges</td>
+                  <td class="n">€ 60</td>
+                </tr>
+                <tr>
+                  <td>Begeleiding aanvraag, inclusief afspraak</td>
+                  <td class="n">€ 15</td>
+                </tr>
+                <tr>
+                  <td>Reisverzekering, Surinaamse polis</td>
+                  <td class="n">€ 0,90 per dag + € 5 poliskosten</td>
+                </tr>
+                <tr>
+                  <td>Reisverzekering, Nederlandse polis</td>
+                  <td class="n">€ 2 p.p. per dag + € 5 poliskosten</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Bij afwijzing krijgt u ticket (geen actietickets) en verzekering terug, min administratie- en
+            annuleringskosten. Begeleidings- en visumkosten worden niet terugbetaald.</p>
+          <div class="g2" style="margin-top:64px">
+            <div class="card" style="background:var(--jungle);color:#fff;border:0">
+              <h3>Entree Fee voor Suriname</h3>
+              <p style="margin-top:10px;color:#E4EFE8">Reist u met een Nederlands paspoort naar Suriname? Wij helpen u
+                met de aanvraag van de Entree Fee, zodat u zorgeloos vertrekt. <span class="check">controleren: actuele
+                  regels en kosten</span></p><a class="btn r" href="#contact" style="margin-top:22px">Hulp vragen</a>
+            </div>
+            <div class="card">
+              <h3>Reizen naar Suriname</h3>
+              <p style="color:var(--lei);margin-top:8px">Rijden met een Nederlands rijbewijs, de beste reistijd,
+                bagageregels en de tijdsverschillen: wij vertellen het u aan de balie of via de app.</p><a class="btn o"
+                href="#diensten" style="margin-top:22px">Auto huren in Suriname</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- DIENSTEN -->
+    <section class="page" id="p-diensten">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Diensten</div>
+          <h1>Autoverhuur, verzekeringen en meer</h1>
+          <p class="lead" style="margin-top:14px">Alles wat uw reis compleet maakt.</p>
+        </div>
+      </div>
+      <section class="band">
+        <div class="wrap">
+          <h2>Autoverhuur in Suriname</h2>
+          <p class="lead" style="margin-top:10px">Alle auto's zijn automaat met airco. Ophalen en inleveren op
+            luchthaven Zanderij is gratis.</p>
+          <div class="scroll" style="margin-top:24px">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Bijvoorbeeld</th>
+                  <th class="n">1 dag</th>
+                  <th class="n">7 dagen</th>
+                  <th class="n">vanaf 8 dagen</th>
+                </tr>
+              </thead>
+              <tbody id="carRows"></tbody>
+            </table>
+          </div>
+          <p class="note">Prijzen per dag, borg € 100. Per dag 100 km vrij, daarna € 0,30 per km. Vanaf 4 weken extra 5%
+            korting. Bijna alle auto's hebben het stuur rechts. <span class="check">indicatief – controleren</span></p>
+          <div class="g2" style="margin-top:72px">
+            <div class="card">
+              <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg></div>
+              <h3>Reisverzekeringen</h3>
+              <p style="color:var(--lei);margin-top:8px">Wij zijn agent van Europeesche Verzekeringen. Doorlopend of
+                kortlopend.</p>
+              <ul class="ok">
+                <li><b>Reisverzekering:</b> medische kosten, diefstal, repatriëring, vervroegde terugreis</li>
+                <li><b>Annuleringsverzekering:</b> bij ziekte of overlijden van een naaste, onvrijwillige werkloosheid
+                  of plotselinge verhuizing</li>
+                <li><b>Tourist Travel Insurance:</b> voor buitenlandse gasten in Nederland</li>
+              </ul>
+            </div>
+            <div style="display:grid;gap:20px">
+              <div class="card">
+                <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="6" width="18" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2.5" />
+                    <path d="M7 9v.01M17 15v.01" />
+                  </svg></div>
+                <h3>Western Union</h3>
+                <p style="color:var(--lei);margin-top:8px">Geld overmaken naar familie? Dat kan bij ons op kantoor.
+                  Zaterdag van 13.00 tot 18.00 uur. <span class="check">controleren</span></p>
+              </div>
+              <div class="card">
+                <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 17h18M5 17l2-6h10l2 6" />
+                    <circle cx="8" cy="18" r="1.5" />
+                    <circle cx="16" cy="18" r="1.5" />
+                  </svg></div>
+                <h3>Vervoer van en naar de luchthaven</h3>
+                <p style="color:var(--lei);margin-top:8px">Wij regelen uw transfer in Suriname, zodat u bij aankomst
+                  direct wordt opgehaald.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- OFFERTE -->
+    <section class="page" id="p-offerte">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Offerte aanvragen</div>
+          <h1>Vraag vrijblijvend een offerte aan</h1>
+          <p class="lead" style="margin-top:14px">Vul in wat u weet. Wij nemen binnen 24 uur contact met u op met een
+            all-in voorstel.</p>
+        </div>
+      </div>
+      <section class="band">
+        <div class="wrap form">
+          <form id="offForm" novalidate>
+            <div class="fstep">
+              <h3>Uw reis</h3>
+              <label>Wat wilt u boeken?</label>
+              <div class="chips" id="chips"></div>
+              <div class="frow" style="margin-top:20px">
+                <label>Vertrek vanaf<input id="fFrom" value="Amsterdam"></label>
+                <label>Bestemming<input id="fTo" value="Paramaribo"></label>
+              </div>
+              <div class="frow">
+                <label>Vertrekdatum<input type="date" id="fDep"></label>
+                <label>Terugreis<input type="date" id="fRet"></label>
+                <label>Personen<input type="number" id="fPax" min="1" value="1"></label>
+              </div>
+              <label>Wensen of vragen<textarea id="fMsg"
+                  placeholder="Bijvoorbeeld: liefst met SLM, flexibel met data, 2 × 25 kg bagage"></textarea></label>
+            </div>
+            <div class="fstep">
+              <h3>Uw gegevens</h3>
+              <div class="frow">
+                <label id="lName">Naam<input id="fName" autocomplete="name"><span class="err">Vul uw naam
+                    in.</span></label>
+                <label id="lTel">Telefoon of WhatsApp<input id="fTel" type="tel" autocomplete="tel"><span
+                    class="err">Vul een telefoonnummer in.</span></label>
+              </div>
+              <label id="lMail">E-mail<input id="fMail" type="email" autocomplete="email"><span class="err">Vul een
+                  volledig e-mailadres in.</span></label>
+              <label style="display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:500"><input
+                  type="checkbox" id="fCall"
+                  style="width:22px;height:22px;min-height:0;margin:0;accent-color:var(--jungle)" checked> Bel mij
+                liever even terug</label>
+            </div>
+            <button class="btn r" type="submit" style="width:100%">Offerte aanvragen</button>
+          </form>
+          <div class="done" id="done" role="status">
+            <h3>Uw aanvraag staat klaar</h3>
+            <p style="margin:8px 0 16px">In dit concept verstuurt het formulier nog niets. Kopieer de tekst hieronder en
+              mail hem naar <b>info@ghabiangtravel.nl</b>, of app hem naar 06-31952199.</p>
+            <pre class="out" id="out"></pre>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><button class="btn g" type="button"
+                id="copyBtn">Kopieer aanvraag</button><button class="btn o" type="button"
+                id="editBtn">Aanpassen</button></div>
+            <p class="note" id="copyMsg" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="page" id="p-contact">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Contact</div>
+          <h1>Loop binnen, bel of app ons</h1>
+          <p class="lead" style="margin-top:14px">Persoonlijk advies aan de balie in Amsterdam Zuidoost, al sinds 1994.
+          </p>
+        </div>
+      </div>
+      <section class="band">
+        <div class="wrap g2">
+          <div class="card">
+            <h3>Ghabiang Travel</h3>
+            <p style="margin-top:12px">Annie Romeinplein 50<br>1103 JL Amsterdam Zuidoost</p>
+            <div style="display:grid;gap:10px;margin-top:20px">
+              <div>Telefoon: <a href="tel:+31206002024"><b>020-6002024</b></a></div>
+              <div>WhatsApp: <a href="https://wa.me/31631952199"><b>06-31952199</b></a> <span class="check">controleren:
+                  of 06-49320100</span></div>
+              <div>E-mail: <a href="mailto:info@ghabiangtravel.nl"><b>info@ghabiangtravel.nl</b></a></div>
+            </div>
+            <a class="btn g" href="https://www.google.com/maps/search/?api=1&amp;query=Annie+Romeinplein+50+Amsterdam"
+              style="margin-top:24px">Routebeschrijving</a>
+            <p class="note">KvK Amsterdam 30092632</p>
+          </div>
+          <div class="card">
+            <h3>Openingstijden <span class="check">controleren</span></h3>
+            <div class="scroll" style="margin-top:16px;border:0">
+              <table>
+                <tbody>
+                  <tr>
+                    <td>Maandag t/m vrijdag</td>
+                    <td class="n">10.00 – 18.00</td>
+                  </tr>
+                  <tr>
+                    <td>Zaterdag</td>
+                    <td class="n">11.00 – 18.00</td>
+                  </tr>
+                  <tr>
+                    <td>Western Union op zaterdag</td>
+                    <td class="n">13.00 – 18.00</td>
+                  </tr>
+                  <tr>
+                    <td>Zondag</td>
+                    <td class="n">gesloten</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="motto" style="margin-top:24px;padding:24px"><q style="font-size:24px">Wij beloven alleen wat wij
+                waar kunnen maken!</q></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="#home" aria-label="Ghabiang Travel, naar de homepage"><span class="tile"
+              style="background:#fff;color:var(--jungle)">G<i></i></span><span class="wm"><b
+                style="color:#fff">Ghabiang</b><small style="color:var(--goud)">TRAVEL · SINDS 1994</small></span></a>
+          <p style="margin-top:16px">Specialist in reizen van en naar Suriname en de Antillen.</p>
+        </div>
+        <div>
+          <h4>Reizen</h4><a href="#reizen">Vliegtickets</a><br><a href="#reizen">Pakketreizen</a><br><a
+            href="#tours">Tours binnenland</a><br><a href="#reizen">Groepsreizen</a>
+        </div>
+        <div>
+          <h4>Service</h4><a href="#suriname">Visum en Entree Fee</a><br><a href="#diensten">Autoverhuur</a><br><a
+            href="#diensten">Reisverzekeringen</a><br><a href="#offerte">Offerte aanvragen</a>
+        </div>
+        <div>
+          <h4>Contact</h4>Annie Romeinplein 50<br>1103 JL Amsterdam ZO<br>020-6002024<br>info@ghabiangtravel.nl
+        </div>
+      </div>
+      <div class="bottom"><span>© Ghabiang Travel · KvK 30092632</span><span>Boekingsvoorwaarden · Privacy</span></div>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/31631952199" aria-label="App ons via WhatsApp: 06-31952199"><span class="c"><svg
+        viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z" />
+        <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" />
+      </svg></span><span class="t">App ons</span></a>
+
+  <script>
+    {
+      const $ = s => document.querySelector(s);
+      const ic = {
+        plane: '<path d="M2 16l20-8-4 10-5-3-3 4v-5z"/>',
+        pack: '<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/>',
+        bed: '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.5"/>',
+        boat: '<path d="M3 16l2 4h14l2-4zM12 4v10M12 4l6 8h-6"/>',
+        group: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5"/>',
+        car: '<path d="M3 17h18M5 17l2-6h10l2 6"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/>',
+        shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+        doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'
+      };
+      const svcs = [
+        ['plane', 'Vliegtickets', 'KLM en SLM naar Paramaribo, ook vanuit Suriname. Altijd all-in.', 'reizen'],
+        ['pack', 'Pakketreizen', 'Vlucht, verblijf en tours in één boeking.', 'reizen'],
+        ['bed', 'Hotels en vakantiehuizen', 'Hotels van minimaal 3 sterren, appartementen en huizen.', 'reizen'],
+        ['boat', 'Tours binnenland', 'Regenwoud, rivieren en marrondorpen met gids.', 'tours'],
+        ['group', 'Groepsreizen', 'Op data die u kiest, of een themareis op maat.', 'reizen'],
+        ['car', 'Autoverhuur', 'Automaat met airco, gratis ophalen op Zanderij.', 'diensten'],
+        ['shield', 'Reisverzekeringen', 'Reis- en annuleringsverzekering via Europeesche.', 'diensten'],
+        ['doc', 'Visum en Entree Fee', 'Begeleiding bij de aanvraag, zodat niets misgaat.', 'suriname']];
+      $('#svcGrid').innerHTML = svcs.map(([i, t, d, h]) => `<a class="card svc" href="#${h}"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg></div><h4>${t}</h4><p>${d}</p></a>`).join('');
+      const deals = [
+        ['t-r', 'Actie', 'Amsterdam – Paramaribo retour', 'SLM · 7 dagen t/m 3 maanden · 2 × 25 kg', '#2B7058'],
+        ['t-g', 'Lastminute', 'Vertrek binnen 2 weken', 'Nog enkele plekken · KLM of SLM', '#3E8A63'],
+        ['t-j', 'Feestdagen', 'December in Suriname', 'Boek vroeg: goedkope plaatsen gaan snel', '#256650']];
+      $('#deals').innerHTML = deals.map(([c, l, t, m, bg]) => `<article class="deal"><div class="ph" style="background:repeating-linear-gradient(135deg,${bg} 0 16px,#1F5C45 16px 32px)"><span class="tag ${c}">${l}</span></div><div class="bd"><h4>${t}</h4><div class="meta">${m}</div><div class="row"><span class="price" style="font-size:18px">Prijs op aanvraag</span><a class="btn r" href="#offerte" style="min-height:46px;padding:0 18px">Reserveren</a></div></div></article>`).join('');
+      const tours = [
+        ['Anaula Nature Resort', 'Boven-Suriname', '3 of 4 dagen', 'Vervoer per bus of vliegtuig'],
+        ['Awarradam', 'Gran Rio', '4 of 5 dagen', 'Te combineren met Palumeu of Kasikasima'],
+        ['Palumeu', 'Zuid-Suriname, Trio- en Wajanadorpen', '4 of 5 dagen', 'Te combineren met Awarradam'],
+        ['Danpaati', 'Boven-Suriname', '3, 4 of 5 dagen', 'Dorpswandeling, eilandtour en traditionele massage'],
+        ['Kabalebo Nature Resort', 'West-Suriname', '3, 4, 7 of 8 dagen', 'Kamers met airco mogelijk'],
+        ['Kasikasima', 'Zuid-Suriname, bij Palumeu', '8 dagen', 'Voor groepen van 4'],
+        ['Stone Island en Overbridge', 'Brokopondo, Brownsberg', '4 dagen', 'Fruit en snacks inbegrepen'],
+        ['Jaw Jaw', 'Boven-Suriname, marrondorp', '3 dagen', 'Te combineren met Kumalu'],
+        ['Kumalu', 'Boven-Suriname', '5 dagen', 'Verblijf in Jaw Jaw en Kumalu'],
+        ['Brownsberg', 'Brokopondo', 'Dagtocht of met overnachting', 'Dagtocht inclusief lunch'],
+        ['Santigron', 'Marrondorp aan de Saramacca', 'Dagtocht of 2 dagen', 'Volpension']];
+      $('#tourRows').innerHTML = tours.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+      $('#tourTeaser').innerHTML = tours.filter((_, i) => [1, 4, 9, 10].includes(i)).map(r => `<a class="card svc" href="#tours" style="padding:22px"><h4>${r[0]}</h4><p>${r[2]} · ${r[1]}</p></a>`).join('');
+      const cars = [['Klein', 'Toyota Starlet', '€ 20', '€ 18', '€ 17'], ['Middenklasse', 'Toyota Corona, Carina', '€ 30', '€ 27', '€ 25'], ['Groot', 'Toyota Crown', '€ 40', '–', '–'], ['Jeep 4WD', 'Toyota RAV4, Suzuki Vitara', '€ 50', '€ 40', '€ 35'], ['Pick-up', 'Enkele of dubbele cabine', '€ 50', '–', '–'], ['Personenbus', '8 personen', '€ 60', '–', '–']];
+      $('#carRows').innerHTML = cars.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('');
+      const faq = [
+        ['Waarom zie ik geen tickets van € 400 of € 500?', 'Wij tonen alleen all-in prijzen, zodat u achteraf niet voor verrassingen komt te staan. Prijzen kunnen wel veranderen als de luchtvaartmaatschappij haar tarieven aanpast.'],
+        ['Wat kost een ticket in de zomer of met kerst?', 'Dat hangt af van de beschikbaarheid op het moment van boeken. Goedkope plaatsen zijn in vakantieperiodes snel op. Is een vlucht vol, dan kan een wachtlijst nog een plek opleveren.'],
+        ['Wanneer moet ik boeken voor december?', 'Zo vroeg mogelijk. Hoe eerder u boekt, hoe groter de kans op een goedkoper ticket.'],
+        ['Zijn er nog seizoenen bij SLM?', 'In principe niet meer. Wel zijn de goedkopere tickets in vakantieperiodes beperkt of niet beschikbaar.'],
+        ['Kan ik ook gewoon langskomen?', 'Ja, graag. Ons kantoor aan het Annie Romeinplein 50 in Amsterdam Zuidoost is open op werkdagen en zaterdag.']];
+      $('#faq').innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+      const kinds = ['Vliegticket', 'Pakketreis', 'Hotel of vakantiehuis', 'Tour binnenland', 'Groepsreis', 'Autohuur', 'Reisverzekering', 'Hulp bij visum'];
+      $('#chips').innerHTML = kinds.map((k, i) => `<label><input type="checkbox" value="${k}" ${i === 0 ? 'checked' : ''}> ${k}</label>`).join('');
+
+      const pages = ['home', 'reizen', 'tours', 'suriname', 'diensten', 'offerte', 'contact'];
+      function show() {
+        const h = (location.hash || '#home').slice(1);
+        const p = pages.includes(h) ? h : 'home';
+        document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
+        document.querySelectorAll('nav.main a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + p));
+        $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener('hashchange', show); show();
+      $('#menuBtn').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', String(o)); });
+
+      $('#quick').addEventListener('submit', e => { e.preventDefault(); $('#fFrom').value = $('#qFrom').value; $('#fTo').value = $('#qTo').value; $('#fDep').value = $('#qDate').value; $('#fPax').value = $('#qPax').value || 1; location.hash = 'offerte'; });
+
+      const fields = [['lName', 'fName', v => v.trim().length > 1], ['lTel', 'fTel', v => v.replace(/\D/g, '').length >= 9], ['lMail', 'fMail', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)]];
+      $('#offForm').addEventListener('submit', e => {
+        e.preventDefault(); let ok = true;
+        for (const [l, f, t] of fields) { const good = t($('#' + f).value); $('#' + l).classList.toggle('bad', !good); if (!good && ok) { $('#' + f).focus(); ok = false; } }
+        if (!ok) return;
+        const kies = [...document.querySelectorAll('#chips input:checked')].map(i => i.value).join(', ') || '–';
+        const txt = `Offerteaanvraag Ghabiang Travel\n\nBoeken: ${kies}\nVan: ${$('#fFrom').value}\nNaar: ${$('#fTo').value}\nVertrek: ${$('#fDep').value || 'flexibel'}\nTerug: ${$('#fRet').value || 'flexibel'}\nPersonen: ${$('#fPax').value}\n\nNaam: ${$('#fName').value}\nTelefoon: ${$('#fTel').value}\nE-mail: ${$('#fMail').value}\nTerugbellen: ${$('#fCall').checked ? 'ja' : 'nee'}\n\nWensen: ${$('#fMsg').value || '–'}`;
+        $('#out').textContent = txt; $('#offForm').style.display = 'none'; $('#done').classList.add('on'); $('#done').scrollIntoView({ block: 'start' });
+      });
+      $('#editBtn').addEventListener('click', () => { $('#done').classList.remove('on'); $('#offForm').style.display = ''; });
+      $('#copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#out').textContent); $('#copyMsg').textContent = 'Gekopieerd.'; } catch (err) { $('#copyMsg').textContent = 'Kopiëren lukt hier niet. Selecteer de tekst en kopieer hem handmatig.'; } });
+    }
+  </script>
+</body>
+
+</html>

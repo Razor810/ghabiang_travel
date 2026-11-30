@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F6F3EC}a{color:#1F5C45}a:hover{color:#B4361F}*{box-sizing:border-box}</style>
+</helmet>
+<div style="font-family:'Figtree',sans-serif;color:#1B2822;font-size:17px;line-height:1.6">
+
+<!-- COVER -->
+<section style="background:#1F5C45;color:#fff;min-height:640px;padding:56px 7vw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+<div style="position:absolute;inset:0;opacity:.09;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23fff'%3E%3Cellipse cx='30' cy='30' rx='5' ry='22' transform='rotate(35 30 30)'/%3E%3Cellipse cx='30' cy='30' rx='5' ry='22' transform='rotate(-35 30 30)'/%3E%3Cellipse cx='90' cy='90' rx='5' ry='22' transform='rotate(35 90 90)'/%3E%3Cellipse cx='90' cy='90' rx='5' ry='22' transform='rotate(-35 90 90)'/%3E%3C/g%3E%3C/svg%3E&quot;)"></div>
+<div style="display:flex;align-items:center;gap:14px;position:relative">
+<div style="width:52px;height:52px;border-radius:14px;background:#fff;color:#1F5C45;font:800 34px/52px 'Bricolage Grotesque';text-align:center;position:relative">G<span style="position:absolute;right:6px;top:6px;width:11px;height:11px;background:#E3A72F;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)"></span></div>
+<div style="font:700 13px 'JetBrains Mono';letter-spacing:.14em">BRANDBOEK · VERSIE 1.0 · CONCEPT</div></div>
+<div style="position:relative;max-width:900px">
+<div style="font:500 14px 'JetBrains Mono';letter-spacing:.1em;color:#E3A72F;margin-bottom:20px">NOVEMBER 2026</div>
+<h1 style="font:800 clamp(48px,8vw,104px)/0.98 'Bricolage Grotesque';margin:0;letter-spacing:-.02em">Ghabiang<br>Travel</h1>
+<p style="font-size:24px;max-width:600px;margin:28px 0 0">Reisbureau in Amsterdam Zuidoost, sinds 1994. Specialist in reizen van en naar Suriname en de Antillen.</p></div>
+<div style="display:flex;gap:32px;flex-wrap:wrap;position:relative;font-size:15px;border-top:1px solid rgba(255,255,255,.3);padding-top:20px">
+<span>Merk · Logo · Kleur · Type · Beeld · UI · Toepassingen</span><span style="opacity:.85">Wat niet uit de huidige website komt, is gemarkeerd als <b style="background:#E3A72F;color:#1B2822;padding:1px 8px;border-radius:4px">aanname – controleren</b></span></div>
+</section>
+
+<!-- INDEX -->
+<nav style="background:#fff;border-bottom:1px solid #D9DFD8;padding:18px 7vw;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;font-weight:600">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="12"><a href="{{ n.href }}" style="text-decoration:none">{{ n.label }}</a></sc-for></nav>
+
+<!-- 0 ONDERZOEK -->
+<section style="padding:96px 7vw;max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">00 · ONDERZOEK</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 12px">Wat de huidige website laat zien</h2>
+<p style="max-width:720px;color:#55635B">Gelezen: Home, Motto, Suriname!, Acties. De pagina’s Tours en Pakketreizen en Contact zijn niet apart gelezen; contactgegevens staan op de homepage.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:32px">
+<sc-for list="{{ research }}" as="r" hint-placeholder-count="4"><div style="background:#fff;border:1px solid #D9DFD8;border-radius:16px;padding:24px"><div style="font:700 20px 'Bricolage Grotesque';color:#1F5C45;margin-bottom:8px">{{ r.t }}</div><div style="font-size:16px">{{ r.d }}</div></div></sc-for></div>
+</section>
+
+<!-- 1 MERKVERHAAL -->
+<section id="merk" style="background:#E4EFE8;padding:96px 7vw"><div style="max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">01 · MERKVERHAAL</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 32px">Wie wij zijn</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+<div style="background:#fff;border-radius:20px;padding:32px"><div style="font:500 13px 'JetBrains Mono';color:#55635B">MISSIE</div><p style="font:700 24px/1.3 'Bricolage Grotesque';margin:10px 0 0">Mensen eerlijk en persoonlijk naar Suriname, de Antillen en andere tropische bestemmingen brengen, met een prijs waar geen verrassingen achter zitten.</p></div>
+<div style="background:#fff;border-radius:20px;padding:32px"><div style="font:500 13px 'JetBrains Mono';color:#55635B">VISIE <span style="background:#E3A72F;padding:1px 8px;border-radius:4px;color:#1B2822;font-family:Figtree;font-weight:600">aanname – controleren</span></div><p style="font:700 24px/1.3 'Bricolage Grotesque';margin:10px 0 0">Het vertrouwde adres voor iedereen met een band met Suriname, waar een reis begint met een gesprek en niet met een formulier.</p></div></div>
+<h3 style="font:700 26px 'Bricolage Grotesque';margin:48px 0 16px">Kernwaarden</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<sc-for list="{{ values }}" as="v" hint-placeholder-count="4"><div style="background:#1F5C45;color:#fff;border-radius:20px;padding:24px"><div style="font:500 13px 'JetBrains Mono';color:#E3A72F">{{ v.n }}</div><div style="font:800 26px 'Bricolage Grotesque';margin:6px 0">{{ v.t }}</div><div style="font-size:15px">{{ v.d }}</div></div></sc-for></div>
+<h3 style="font:700 26px 'Bricolage Grotesque';margin:48px 0 12px">Merkverhaal</h3>
+<p style="max-width:760px;font-size:20px;line-height:1.6">Sinds 1994 helpt Ghabiang Travel mensen op weg naar Suriname en de Antillen, voor familiebezoek, voor de feestdagen en voor een vakantie die lang is voorbereid. Wij zijn niet het grootste reisbureau en dat hoeft ook niet: wij kennen onze klanten bij naam en nemen ze mee in wat wel en niet kan. Wij vertellen u eerlijk dat u op een wachtlijst staat, en onze tarieven zijn all-in. Het kantoor aan het Annie Romeinplein in Amsterdam Zuidoost is een plek waar u binnen kunt lopen, en bij wie u terugkomt omdat het de vorige keer klopte.</p>
+<p style="font-size:14px;color:#55635B">Gebaseerd op de motto-pagina en de beschrijving van het bedrijf. Het verhaal over de oprichter en de band met Suriname is nog niet aangeleverd.</p>
+</div></section>
+
+<!-- 2 POSITIONERING -->
+<section id="positionering" style="padding:96px 7vw;max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">02 · POSITIONERING</div>
+<h2 style="font:800 clamp(34px,5vw,64px)/1.08 'Bricolage Grotesque';margin:8px 0 40px;max-width:1000px">Het persoonlijke reisbureau voor Suriname en de Antillen, waar u binnenloopt, gehoord wordt en een eerlijke prijs krijgt.</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #D9DFD8;border-radius:20px;overflow:hidden;background:#fff">
+<div style="padding:12px 24px;background:#F6F3EC;font:700 14px 'JetBrains Mono'">GROTE ONLINE REISBUREAUS</div><div style="padding:12px 24px;background:#1F5C45;color:#fff;font:700 14px 'JetBrains Mono'">GHABIANG TRAVEL</div>
+<sc-for list="{{ versus }}" as="x" hint-placeholder-count="5"><div style="padding:16px 24px;border-top:1px solid #D9DFD8;color:#55635B">{{ x.a }}</div><div style="padding:16px 24px;border-top:1px solid #D9DFD8;font-weight:600">{{ x.b }}</div></sc-for></div>
+</section>
+
+<!-- 3 PERSOONLIJKHEID -->
+<section id="persoonlijkheid" style="background:#fff;padding:96px 7vw"><div style="max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">03 · MERKPERSOONLIJKHEID</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 32px">Vier eigenschappen</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<sc-for list="{{ persona }}" as="p" hint-placeholder-count="4"><div style="border:1px solid #D9DFD8;border-radius:20px;padding:28px;background:#F6F3EC"><div style="font:800 30px 'Bricolage Grotesque';color:#1F5C45">{{ p.t }}</div><div style="margin:12px 0 4px;font-size:15px"><b style="color:#1F5C45">Wél:</b> {{ p.y }}</div><div style="font-size:15px"><b style="color:#B4361F">Niet:</b> {{ p.n }}</div></div></sc-for></div></div></section>
+
+<!-- 4 TONE OF VOICE -->
+<section id="tone" style="padding:96px 7vw;max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">04 · TONE OF VOICE</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 12px">Nederlands, “u”, vriendelijk en duidelijk</h2>
+<p style="color:#55635B;max-width:720px">Wij schrijven zoals wij aan de balie praten: rustig, concreet en zonder uitroeptekens-reeksen. Op het kantoor zeggen we “u”; dat blijft zo, ook in WhatsApp.</p>
+<div style="background:#1F5C45;color:#fff;border-radius:24px;padding:40px;margin:32px 0;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap"><div><div style="font:500 13px 'JetBrains Mono';color:#E3A72F">VAST ELEMENT · MOTTO</div><div style="font:800 clamp(28px,4vw,48px)/1.1 'Bricolage Grotesque';margin-top:10px">“Wij beloven alleen wat wij waar kunnen maken!”</div></div><div style="font-size:15px;max-width:260px;opacity:.9">Altijd letterlijk en volledig. Op de homepage, in e-mailhandtekeningen, op het kantoor en onder elke offerte.</div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px">
+<div style="background:#E4EFE8;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Do’s</b><ul style="padding-left:20px;margin:12px 0 0"><sc-for list="{{ dos }}" as="d" hint-placeholder-count="5"><li>{{ d }}</li></sc-for></ul></div>
+<div style="background:#F6E0DA;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Don’ts</b><ul style="padding-left:20px;margin:12px 0 0"><sc-for list="{{ donts }}" as="d" hint-placeholder-count="5"><li>{{ d }}</li></sc-for></ul></div></div>
+<h3 style="font:700 26px 'Bricolage Grotesque';margin:48px 0 16px">Voorbeeldzinnen</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<sc-for list="{{ voice }}" as="v" hint-placeholder-count="4"><div style="background:#fff;border:1px solid #D9DFD8;border-radius:20px;padding:24px"><div style="font:500 12px 'JetBrains Mono';color:#B4361F;letter-spacing:.08em">{{ v.k }}</div><div style="font-size:18px;margin-top:8px;white-space:pre-line">{{ v.t }}</div></div></sc-for></div>
+</section>
+
+<!-- 5 LOGO -->
+<section id="logo" style="background:#fff;padding:96px 7vw"><div style="max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">05 · LOGO</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 12px">Analyse en voorstel</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:40px">
+<div style="background:#F6F3EC;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Huidig logo <span style="background:#E3A72F;padding:1px 8px;border-radius:4px;font:600 13px Figtree">aanname – controleren</span></b><p style="margin:10px 0 0;font-size:16px">Op de site staat het logo als GIF (<code>logo22.gif</code>), samen met een geanimeerde Surinaamse vlag en de regel “since 1994 …tijd voor vakantie”. Het GIF kon ik niet inzien. Beoordeling van vorm en kleur volgt zodra het bronbestand (vector of hoge resolutie) is aangeleverd. Wat vaststaat: het logo is niet schaalbaar, de vlag is een los element en er is geen icoon voor favicon of social media.</p></div>
+<div style="background:#F6F3EC;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Voorstel</b><p style="margin:10px 0 0;font-size:16px">Een woordmerk in ronde, sterke letters met een icoon: een “G” in een afgeronde tegel met een kleine gouden ster als verwijzing naar de ster in de Surinaamse vlag, zonder de vlag zelf. De regel “sinds 1994” blijft onderdeel van het logo. Dit is een schetsvoorstel; de definitieve tekening volgt na akkoord.</p></div></div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px">
+<div style="border:1px solid #D9DFD8;border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:16px;align-items:flex-start"><div style="font:500 12px 'JetBrains Mono';color:#55635B">HORIZONTAAL · LICHT</div>
+<div style="display:flex;align-items:center;gap:14px"><div style="width:64px;height:64px;border-radius:18px;background:#1F5C45;color:#fff;font:800 42px/64px 'Bricolage Grotesque';text-align:center;position:relative">G<span style="position:absolute;right:8px;top:8px;width:14px;height:14px;background:#E3A72F;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)"></span></div><div><div style="font:800 38px/1 'Bricolage Grotesque';color:#1F5C45;letter-spacing:-.01em">Ghabiang</div><div style="font:700 13px 'Figtree';letter-spacing:.42em;color:#B4361F;margin-top:4px">TRAVEL · SINDS 1994</div></div></div></div>
+<div style="background:#1F5C45;border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:16px;align-items:flex-start"><div style="font:500 12px 'JetBrains Mono';color:#E4EFE8">HORIZONTAAL · DONKER</div>
+<div style="display:flex;align-items:center;gap:14px"><div style="width:64px;height:64px;border-radius:18px;background:#fff;color:#1F5C45;font:800 42px/64px 'Bricolage Grotesque';text-align:center;position:relative">G<span style="position:absolute;right:8px;top:8px;width:14px;height:14px;background:#E3A72F;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)"></span></div><div><div style="font:800 38px/1 'Bricolage Grotesque';color:#fff">Ghabiang</div><div style="font:700 13px 'Figtree';letter-spacing:.42em;color:#E3A72F;margin-top:4px">TRAVEL · SINDS 1994</div></div></div></div>
+<div style="border:1px solid #D9DFD8;border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center"><div style="font:500 12px 'JetBrains Mono';color:#55635B;align-self:flex-start">GESTAPELD</div>
+<div style="width:72px;height:72px;border-radius:20px;background:#1F5C45;color:#fff;font:800 48px/72px 'Bricolage Grotesque';position:relative">G<span style="position:absolute;right:9px;top:9px;width:15px;height:15px;background:#E3A72F;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)"></span></div><div style="font:800 40px/1 'Bricolage Grotesque';color:#1F5C45">Ghabiang</div><div style="font:700 13px 'Figtree';letter-spacing:.42em;color:#B4361F;margin-right:-.42em">TRAVEL · SINDS 1994</div></div>
+<div style="border:1px solid #D9DFD8;border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:20px"><div style="font:500 12px 'JetBrains Mono';color:#55635B">ICOON · FAVICON · APP · SOCIAL PROFIEL</div>
+<div style="display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap">
+<div style="width:96px;height:96px;border-radius:26px;background:#1F5C45;color:#fff;font:800 64px/96px 'Bricolage Grotesque';text-align:center;position:relative">G<span style="position:absolute;right:11px;top:11px;width:20px;height:20px;background:#E3A72F;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)"></span></div>
+<div style="width:96px;height:96px;border-radius:50%;background:#1F5C45;color:#fff;font:800 64px/96px 'Bricolage Grotesque';text-align:center;position:relative">G<span style="position:absolute;right:20px;top:14px;width:18px;height:18px;background:#E3A72F;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)"></span></div>
+<div style="width:32px;height:32px;border-radius:9px;background:#1F5C45;color:#fff;font:800 22px/32px 'Bricolage Grotesque';text-align:center">G</div>
+<div style="width:16px;height:16px;border-radius:4px;background:#1F5C45;color:#fff;font:800 11px/16px 'Bricolage Grotesque';text-align:center">G</div></div>
+<div style="font-size:13px;color:#55635B">96 px · 32 px · 16 px (favicon, zonder ster)</div></div></div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:20px">
+<div style="background:#F6F3EC;border-radius:20px;padding:32px"><b style="font:700 20px 'Bricolage Grotesque'">Vrije ruimte</b>
+<div style="margin:20px 0;display:inline-block;border:2px dashed #B4361F;padding:32px;position:relative"><div style="display:flex;align-items:center;gap:10px"><div style="width:44px;height:44px;border-radius:12px;background:#1F5C45;color:#fff;font:800 28px/44px 'Bricolage Grotesque';text-align:center">G</div><div style="font:800 26px 'Bricolage Grotesque';color:#1F5C45">Ghabiang</div></div><span style="position:absolute;left:10px;top:6px;font:700 12px 'JetBrains Mono';color:#B4361F">X</span><span style="position:absolute;right:10px;bottom:6px;font:700 12px 'JetBrains Mono';color:#B4361F">X</span></div>
+<p style="margin:0;font-size:15px">X = de hoogte van de “G”-tegel. Minimaal X aan alle kanten.</p></div>
+<div style="background:#F6F3EC;border-radius:20px;padding:32px"><b style="font:700 20px 'Bricolage Grotesque'">Minimale grootte</b><ul style="font-size:15px;padding-left:20px;margin:12px 0 0"><li>Horizontaal: 32 mm breed in print, 140 px op scherm</li><li>Gestapeld: 22 mm, 96 px</li><li>Icoon: 8 mm, 24 px; onder 24 px zonder ster</li></ul></div></div>
+
+<h3 style="font:700 26px 'Bricolage Grotesque';margin:48px 0 16px">Fout gebruik</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<div style="border:1px solid #D9DFD8;border-radius:16px;padding:24px;text-align:center"><div style="transform:scaleX(1.5);font:800 28px 'Bricolage Grotesque';color:#1F5C45;height:48px">Ghabiang</div><div style="font-size:14px;margin-top:10px">Niet uitrekken of vervormen</div></div>
+<div style="border:1px solid #D9DFD8;border-radius:16px;padding:24px;text-align:center"><div style="font:800 28px 'Bricolage Grotesque';color:#E3A72F;background:#fff;height:48px">Ghabiang</div><div style="font-size:14px;margin-top:10px">Geen goud op wit: te weinig contrast</div></div>
+<div style="border:1px solid #D9DFD8;border-radius:16px;padding:24px;text-align:center"><div style="font:800 28px 'Bricolage Grotesque';color:#fff;background:linear-gradient(90deg,#B4361F,#E3A72F,#1F5C45);height:48px;line-height:48px;border-radius:8px">Ghabiang</div><div style="font-size:14px;margin-top:10px">Geen vlagkleuren of verlopen achter het logo</div></div>
+<div style="border:1px solid #D9DFD8;border-radius:16px;padding:24px;text-align:center"><div style="font:italic 400 28px Georgia;color:#1F5C45;height:48px">Ghabiang</div><div style="font-size:14px;margin-top:10px">Niet opnieuw zetten in een ander lettertype</div></div>
+<div style="border:1px solid #D9DFD8;border-radius:16px;padding:24px;text-align:center"><div style="font:800 28px 'Bricolage Grotesque';color:#1F5C45;height:48px;transform:rotate(-8deg)">Ghabiang</div><div style="font-size:14px;margin-top:10px">Niet schuin of gedraaid</div></div></div>
+</div></section>
+
+<!-- 6 KLEUR -->
+<section id="kleur" style="padding:96px 7vw;max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">06 · KLEURENPALET</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 12px">Suriname, ingetogen</h2>
+<p style="color:#55635B;max-width:720px">Groen, wit, rood en geel, als sfeer en niet als vlag: diep groen als basis, hibiscusrood voor knoppen en goud als klein accent. CMYK-waarden zijn indicatief; stem af met de drukker.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:32px">
+<sc-for list="{{ colors }}" as="c" hint-placeholder-count="9"><div style="border:1px solid #D9DFD8;border-radius:18px;overflow:hidden;background:#fff"><div style="height:110px;background:{{ c.hex }};padding:14px;color:{{ c.fg }};font:700 13px 'JetBrains Mono'">{{ c.role }}</div><div style="padding:14px 16px"><div style="font:700 18px 'Bricolage Grotesque'">{{ c.name }}</div><div style="font:400 13px/1.7 'JetBrains Mono';color:#55635B">{{ c.hex }}<br>RGB {{ c.rgb }}<br>CMYK {{ c.cmyk }}</div></div></div></sc-for></div>
+<h3 style="font:700 26px 'Bricolage Grotesque';margin:48px 0 8px">Verhouding in gebruik</h3>
+<div style="display:flex;height:72px;border-radius:16px;overflow:hidden;border:1px solid #D9DFD8;font:700 13px 'JetBrains Mono'">
+<div style="flex:55;background:#F6F3EC;padding:12px">55% zand / wit</div><div style="flex:25;background:#1F5C45;color:#fff;padding:12px">25% jungle</div><div style="flex:10;background:#E4EFE8;padding:12px">10%</div><div style="flex:7;background:#B4361F;color:#fff;padding:12px">7%</div><div style="flex:3;background:#E3A72F"></div></div>
+<p style="font-size:14px;color:#55635B;margin:8px 0 0">Rood alleen voor knoppen en acties, goud alleen als klein accent (ster, label). Tekst nooit goud op licht.</p>
+<h3 style="font:700 26px 'Bricolage Grotesque';margin:48px 0 8px">Contrastcheck WCAG</h3>
+<p style="font-size:14px;color:#55635B;margin:0 0 16px">Normale tekst: AA vanaf 4,5:1. Grote tekst (24 px of 19 px vet): vanaf 3:1.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">
+<sc-for list="{{ contrast }}" as="k" hint-placeholder-count="9"><div style="border-radius:14px;overflow:hidden;border:1px solid #D9DFD8"><div style="background:{{ k.bg }};color:{{ k.fg }};padding:16px;font:700 22px 'Bricolage Grotesque'">Aa Reizen</div><div style="padding:10px 14px;font-size:14px;background:#fff"><b>{{ k.ratio }}:1</b> · {{ k.verdict }}<br><span style="color:#55635B">{{ k.label }}</span></div></div></sc-for></div>
+</section>
+
+<!-- 7 TYPOGRAFIE -->
+<section id="typografie" style="background:#fff;padding:96px 7vw"><div style="max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">07 · TYPOGRAFIE</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 32px">Twee lettertypes, beide Google Fonts</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px">
+<div style="background:#1F5C45;color:#fff;border-radius:24px;padding:36px"><div style="font:500 12px 'JetBrains Mono';color:#E3A72F">KOP · BRICOLAGE GROTESQUE · 700 / 800</div><div style="font:800 96px/1 'Bricolage Grotesque';margin:16px 0">Aa</div><div style="font:700 24px 'Bricolage Grotesque'">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789 €</div></div>
+<div style="background:#F6F3EC;border-radius:24px;padding:36px"><div style="font:500 12px 'JetBrains Mono';color:#B4361F">TEKST · FIGTREE · 400 / 500 / 600 / 700</div><div style="font:600 96px/1 'Figtree';margin:16px 0">Aa</div><div style="font:500 24px 'Figtree'">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789 €</div></div></div>
+<p style="color:#55635B;max-width:720px;margin-top:20px;font-size:15px">Figtree is rond en open, ook leesbaar op kleine telefoonschermen. Bricolage Grotesque geeft koppen karakter. Reserve: Arial/Helvetica.</p>
+<h3 style="font:700 26px 'Bricolage Grotesque';margin:40px 0 8px">Hiërarchie</h3>
+<div style="border:1px solid #D9DFD8;border-radius:20px;overflow:hidden">
+<sc-for list="{{ typeScale }}" as="t" hint-placeholder-count="9"><div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:16px;padding:16px 24px;border-top:1px solid #D9DFD8;align-items:center"><div style="font:{{ t.css }};color:#1B2822;overflow:hidden">{{ t.sample }}</div><div style="font:400 13px 'JetBrains Mono';color:#55635B">{{ t.web }}</div><div style="font:400 13px 'JetBrains Mono';color:#55635B">{{ t.print }}</div></div></sc-for></div>
+<p style="font-size:14px;color:#55635B">Minimaal: web 16 px (nooit kleiner dan 14 px, ook niet in kleine tekst) · print 9 pt voor kleine tekst, 11 pt voor lopende tekst op flyers. Doelgroep 35+: liever groter dan kleiner.</p>
+</div></section>
+
+<!-- 8 BEELDTAAL -->
+<section id="beeld" style="padding:96px 7vw;max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">08 · BEELDTAAL</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 12px">Echt, warm, herkenbaar</h2>
+<p style="color:#55635B;max-width:720px">Foto’s met echte mensen en echte plekken. Warm daglicht, natuurlijke kleuren, licht verhoogd groen. Ruimte in de compositie voor tekst. Stalen hieronder zijn plaatshouders; de foto’s moeten worden aangeleverd of geschoten.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:32px 0">
+<sc-for list="{{ photos }}" as="p" hint-placeholder-count="6"><div style="aspect-ratio:4/3;border-radius:18px;background:repeating-linear-gradient(135deg,#E4EFE8 0 14px,#D3E4DA 14px 28px);display:flex;align-items:flex-end;padding:16px"><span style="font:400 12px/1.4 'JetBrains Mono';background:#fff;padding:6px 10px;border-radius:8px">{{ p }}</span></div></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px">
+<div style="background:#E4EFE8;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Wel</b><ul style="padding-left:20px;margin:10px 0 0"><li>Familie die elkaar omarmt op Schiphol of Zanderij</li><li>Paramaribo: houten gevels, markt, rivier</li><li>Binnenland: rivier, boot, waterval, regenwoud</li><li>Stranden en straten op de Antillen</li><li>Medewerkers en klanten op het kantoor (met toestemming)</li></ul></div>
+<div style="background:#F6E0DA;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Vermijden</b><ul style="padding-left:20px;margin:10px 0 0"><li>Generieke stockfoto’s van lachende modellen</li><li>Palmboom-zonsondergang-clichés</li><li>Suriname als “exotisch” of “onontdekt” tonen</li><li>Vlaggen, vlaggenkleuren als kader</li><li>Zware filters of oververzadigde kleuren</li></ul></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:40px">
+<div style="border:1px solid #D9DFD8;border-radius:20px;padding:28px;background:#fff"><b style="font:700 20px 'Bricolage Grotesque'">Iconen</b><p style="font-size:15px;color:#55635B;margin:6px 0 16px">Lijniconen, 2 px streek, afgeronde uiteinden, één kleur (jungle). Hier als vormenset getoond; definitieve set volgt.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap">
+<sc-for list="{{ icons }}" as="i" hint-placeholder-count="6"><div style="text-align:center;width:72px"><div style="width:56px;height:56px;border-radius:16px;background:#E4EFE8;margin:0 auto;display:flex;align-items:center;justify-content:center"><div style="width:26px;height:26px;border:2.5px solid #1F5C45;border-radius:{{ i.r }}"></div></div><div style="font-size:12px;margin-top:6px">{{ i.l }}</div></div></sc-for></div></div>
+<div style="border-radius:20px;padding:28px;background:#1F5C45;color:#fff;position:relative;overflow:hidden;min-height:220px"><div style="position:absolute;inset:0;opacity:.14;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23fff'%3E%3Cellipse cx='30' cy='30' rx='5' ry='22' transform='rotate(35 30 30)'/%3E%3Cellipse cx='30' cy='30' rx='5' ry='22' transform='rotate(-35 30 30)'/%3E%3Cellipse cx='90' cy='90' rx='5' ry='22' transform='rotate(35 90 90)'/%3E%3Cellipse cx='90' cy='90' rx='5' ry='22' transform='rotate(-35 90 90)'/%3E%3C/g%3E%3C/svg%3E&quot;)"></div><div style="position:relative"><b style="font:700 20px 'Bricolage Grotesque'">Patroon: blad</b><p style="font-size:15px;margin:6px 0 0">Subtiel bladpatroon van gekruiste ellipsen. Wit op jungle met 9–14% dekking, of jungle op mint met 6%. Alleen als achtergrond, nooit achter tekstblokken in lopende tekst.</p></div></div></div>
+</section>
+
+<!-- 9 GRAFISCHE ELEMENTEN -->
+<section id="grafisch" style="background:#fff;padding:96px 7vw"><div style="max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">09 · GRAFISCHE ELEMENTEN</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 32px">Vormen, labels en prijzen</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+<div style="background:#F6F3EC;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Labels</b>
+<div style="display:flex;gap:12px;margin:20px 0;flex-wrap:wrap">
+<span style="background:#B4361F;color:#fff;font:800 14px 'Figtree';letter-spacing:.1em;padding:8px 16px;border-radius:999px">ACTIE</span>
+<span style="background:#E3A72F;color:#1B2822;font:800 14px 'Figtree';letter-spacing:.1em;padding:8px 16px;border-radius:999px">LASTMINUTE</span>
+<span style="background:#1F5C45;color:#fff;font:800 14px 'Figtree';letter-spacing:.1em;padding:8px 16px;border-radius:999px">ALL-IN</span></div>
+<p style="font-size:15px;margin:0">Pil, hoofdletters, 14 px vet. Eén label per kaart.</p></div>
+<div style="background:#F6F3EC;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Prijsweergave</b>
+<div style="margin:16px 0;display:flex;align-items:baseline;gap:8px"><span style="font:500 15px Figtree;color:#55635B">vanaf</span><span style="font:800 56px/1 'Bricolage Grotesque';color:#B4361F">€ 649</span><span style="font:700 20px 'Bricolage Grotesque';color:#B4361F">,-</span></div>
+<p style="font-size:15px;margin:0">Altijd “vanaf”, euroteken voor het bedrag, “,-” erachter. Eronder: “all-in: ticket, belastingen, toeslagen”. Voorbeeldprijs.</p></div>
+<div style="background:#F6F3EC;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Vormen en lijnen</b>
+<div style="display:flex;gap:16px;margin:20px 0;align-items:center;flex-wrap:wrap"><div style="width:64px;height:64px;border-radius:20px;background:#1F5C45"></div><div style="width:64px;height:64px;border-radius:50%;background:#E4EFE8;border:2px solid #1F5C45"></div><div style="width:80px;height:3px;background:#E3A72F"></div><div style="width:64px;height:64px;border-radius:20px 20px 20px 0;background:#B4361F"></div></div>
+<p style="font-size:15px;margin:0">Afrondingen 12–20 px, hoek links onder mag scherp voor nadruk. Lijnen 1 px neutraal, 3 px goud als accent. Kaders: 1 px lijnkleur, geen schaduwen zwaarder dan 0 4 16 / 8%.</p></div></div>
+</div></section>
+
+<!-- 10 UI -->
+<section id="ui" style="padding:96px 7vw;max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">10 · UI-BASIS WEBSITE</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 32px">Bouwstenen</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px">
+<div style="background:#fff;border:1px solid #D9DFD8;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Knoppen · min. hoogte 52 px</b>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0">
+<button style="background:#B4361F;color:#fff;border:0;border-radius:14px;height:52px;padding:0 28px;font:700 17px Figtree;cursor:pointer" style-hover="background:#982B18">Offerte aanvragen</button>
+<button style="background:#1F5C45;color:#fff;border:0;border-radius:14px;height:52px;padding:0 28px;font:700 17px Figtree;cursor:pointer" style-hover="background:#174634">Bekijk reizen</button>
+<button style="background:transparent;color:#1F5C45;border:2px solid #1F5C45;border-radius:14px;height:52px;padding:0 26px;font:700 17px Figtree;cursor:pointer" style-hover="background:#E4EFE8">Contact</button></div>
+<p style="font-size:14px;color:#55635B;margin:0">Rood = hoofdactie (maximaal één per scherm). Groen = secundair. Omlijnd = tertiair. Hover donkerder, focus: 3 px gouden ring.</p></div>
+<div style="background:#fff;border:1px solid #D9DFD8;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Formuliervelden · hoogte 52 px</b>
+<div style="display:grid;gap:14px;margin-top:20px"><label style="font:600 15px Figtree">Vertrek vanaf<input placeholder="Amsterdam" style="display:block;width:100%;height:52px;margin-top:6px;border:1.5px solid #8A978F;border-radius:12px;padding:0 16px;font:400 17px Figtree"></label>
+<label style="font:600 15px Figtree">Telefoon of WhatsApp<input value="06-" style="display:block;width:100%;height:52px;margin-top:6px;border:2px solid #1F5C45;border-radius:12px;padding:0 16px;font:400 17px Figtree;box-shadow:0 0 0 3px #E3A72F"></label>
+<label style="font:600 15px Figtree;color:#B4361F">E-mail<input value="naam@" style="display:block;width:100%;height:52px;margin-top:6px;border:2px solid #B4361F;border-radius:12px;padding:0 16px;font:400 17px Figtree"><span style="font-weight:400;font-size:14px">Vul een volledig e-mailadres in.</span></label></div></div>
+<div style="background:#fff;border:1px solid #D9DFD8;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">Reiskaart</b>
+<div style="margin-top:20px;border:1px solid #D9DFD8;border-radius:20px;overflow:hidden;max-width:340px;background:#fff;box-shadow:0 4px 16px rgba(27,40,34,.08)"><div style="height:150px;background:repeating-linear-gradient(135deg,#E4EFE8 0 14px,#D3E4DA 14px 28px);position:relative"><span style="position:absolute;left:14px;top:14px;background:#B4361F;color:#fff;font:800 12px Figtree;letter-spacing:.1em;padding:6px 12px;border-radius:999px">ACTIE</span><span style="position:absolute;left:14px;bottom:10px;font:400 11px 'JetBrains Mono'">foto 4:3</span></div><div style="padding:18px 20px"><div style="font:700 20px 'Bricolage Grotesque'">Amsterdam – Paramaribo</div><div style="font-size:14px;color:#55635B">Retour · 7 dagen t/m 3 maanden · bagage 2 × 25 kg</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><div><span style="font-size:13px;color:#55635B">vanaf </span><span style="font:800 28px 'Bricolage Grotesque';color:#B4361F">€ 649,-</span></div><span style="background:#B4361F;color:#fff;border-radius:12px;padding:10px 16px;font:700 15px Figtree">Reserveren</span></div></div></div></div>
+<div style="background:#fff;border:1px solid #D9DFD8;border-radius:20px;padding:28px"><b style="font:700 20px 'Bricolage Grotesque'">WhatsApp-knop</b>
+<div style="display:flex;gap:16px;align-items:center;margin:20px 0;flex-wrap:wrap"><span style="background:#1F5C45;color:#fff;border-radius:999px;height:56px;padding:0 24px 0 8px;display:inline-flex;align-items:center;gap:12px;font:700 17px Figtree"><span style="width:40px;height:40px;border-radius:50%;background:#fff;color:#1F5C45;display:inline-flex;align-items:center;justify-content:center;font:800 14px 'JetBrains Mono'">WA</span>App ons: 06-31952199</span>
+<span style="width:60px;height:60px;border-radius:50%;background:#1F5C45;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:800 16px 'JetBrains Mono';box-shadow:0 4px 16px rgba(27,40,34,.2)">WA</span></div>
+<p style="font-size:14px;color:#55635B;margin:0">Vast rechtsonder op mobiel, plus telefoonnummer in de header. Gebruik niet het officiële WhatsApp-groen: de knop blijft in huiskleur. “WA” is plaatshouder voor het icoon.</p></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px">
+<sc-for list="{{ tokens }}" as="t" hint-placeholder-count="4"><div style="background:#E4EFE8;border-radius:16px;padding:20px"><div style="font:500 12px 'JetBrains Mono';color:#1F5C45">{{ t.k }}</div><div style="font:700 17px/1.5 Figtree;margin-top:6px;white-space:pre-line">{{ t.v }}</div></div></sc-for></div>
+</section>
+
+<!-- 11 TOEPASSINGEN -->
+<section id="toepassingen" style="background:#E4EFE8;padding:96px 7vw"><div style="max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">11 · TOEPASSINGEN</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 8px">Voorbeelden</h2>
+<p style="color:#55635B;font-size:15px;margin:0 0 32px">Prijzen, data en bestemmingen zijn voorbeelden.</p>
+
+<div style="border-radius:24px;overflow:hidden;background:#1F5C45;color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));min-height:380px">
+<div style="padding:48px;display:flex;flex-direction:column;justify-content:center;gap:18px"><div style="font:500 12px 'JetBrains Mono';color:#E3A72F">HOMEPAGE-HERO</div><h3 style="font:800 clamp(34px,4.4vw,56px)/1.05 'Bricolage Grotesque';margin:0">Naar Suriname? Wij regelen het persoonlijk.</h3><p style="margin:0;font-size:19px">Offerte binnen 24 uur, all-in tarieven en een kantoor waar u binnen kunt lopen.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><span style="background:#B4361F;color:#fff;border-radius:14px;padding:15px 26px;font:700 17px Figtree">Offerte aanvragen</span><span style="border:2px solid #fff;border-radius:14px;padding:13px 24px;font:700 17px Figtree">Bel 020-6002024</span></div></div>
+<div style="background:repeating-linear-gradient(135deg,#2B7058 0 16px,#256650 16px 32px);display:flex;align-items:flex-end;padding:20px"><span style="font:400 12px 'JetBrains Mono';background:#fff;color:#1B2822;padding:6px 10px;border-radius:8px">hero-foto: familie, aankomst of Paramaribo</span></div></div>
+
+<div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;align-items:flex-start">
+<div><div style="font:500 12px 'JetBrains Mono';margin-bottom:8px">INSTAGRAM-POST 1080×1080</div>
+<div style="width:360px;height:360px;background:#B4361F;color:#fff;border-radius:6px;padding:28px;display:flex;flex-direction:column;justify-content:space-between"><span style="align-self:flex-start;background:#fff;color:#B4361F;font:800 13px Figtree;letter-spacing:.1em;padding:6px 14px;border-radius:999px">ACTIE</span><div><div style="font:800 40px/1.02 'Bricolage Grotesque'">Amsterdam – Paramaribo retour</div><div style="margin-top:10px"><span style="font-size:15px">vanaf </span><span style="font:800 54px 'Bricolage Grotesque'">€ 649,-</span></div><div style="font-size:13px">All-in · 2 × 25 kg · boek vóór 31 jan</div></div><div style="display:flex;justify-content:space-between;align-items:center;font:700 14px Figtree"><span>Ghabiang Travel</span><span>06-31952199</span></div></div></div>
+<div><div style="font:500 12px 'JetBrains Mono';margin-bottom:8px">INSTAGRAM-STORY 1080×1920</div>
+<div style="width:216px;height:384px;background:#1F5C45;color:#fff;border-radius:6px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box"><span style="align-self:flex-start;background:#E3A72F;color:#1B2822;font:800 11px Figtree;letter-spacing:.1em;padding:5px 12px;border-radius:999px">LASTMINUTE</span><div><div style="font:800 28px/1.05 'Bricolage Grotesque'">Vertrek deze week?</div><div style="font-size:13px;margin:8px 0 14px">Nog enkele plekken naar Paramaribo.</div><span style="background:#B4361F;border-radius:10px;padding:9px 14px;font:700 13px Figtree;display:inline-block">App ons nu</span></div><div style="font:700 12px Figtree">Ghabiang Travel · sinds 1994</div></div></div>
+<div><div style="font:500 12px 'JetBrains Mono';margin-bottom:8px">FLYER A5 (148×210 mm)</div>
+<div style="width:296px;height:420px;background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(27,40,34,.15);display:flex;flex-direction:column"><div style="height:150px;background:repeating-linear-gradient(135deg,#E4EFE8 0 12px,#D3E4DA 12px 24px);font:400 10px 'JetBrains Mono';padding:10px">foto</div><div style="padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:6px"><div style="font:800 22px/1.05 'Bricolage Grotesque';color:#1F5C45">Familie in Suriname bezoeken?</div><div style="font-size:11px;line-height:1.45">Vliegtickets, transfers en hulp bij Entree Fee. Offerte binnen 24 uur.</div><div style="font:800 24px 'Bricolage Grotesque';color:#B4361F">vanaf € 649,-</div><div style="margin-top:auto;font-size:10px;font-weight:600">Annie Romeinplein 50, Amsterdam ZO · 020-6002024</div></div><div style="background:#1F5C45;color:#fff;padding:8px 18px;font:700 10px Figtree">Wij beloven alleen wat wij waar kunnen maken!</div></div></div></div>
+
+<div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;align-items:flex-start">
+<div><div style="font:500 12px 'JetBrains Mono';margin-bottom:8px">VISITEKAARTJE 85×55 mm · VOOR- EN ACHTERKANT</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<div style="width:340px;height:220px;background:#1F5C45;border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(27,40,34,.2)"><div style="display:flex;align-items:center;gap:10px"><div style="width:48px;height:48px;border-radius:14px;background:#fff;color:#1F5C45;font:800 32px/48px 'Bricolage Grotesque';text-align:center;position:relative">G<span style="position:absolute;right:6px;top:6px;width:11px;height:11px;background:#E3A72F;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)"></span></div><div><div style="font:800 28px/1 'Bricolage Grotesque';color:#fff">Ghabiang</div><div style="font:700 10px Figtree;letter-spacing:.4em;color:#E3A72F;margin-top:3px">TRAVEL</div></div></div></div>
+<div style="width:340px;height:220px;background:#fff;border-radius:6px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 16px rgba(27,40,34,.2)"><div><div style="font:800 18px 'Bricolage Grotesque';color:#1F5C45">[Naam medewerker]</div><div style="font-size:12px;color:#55635B">[Functie]</div></div><div style="font-size:12px;line-height:1.6">Annie Romeinplein 50 · 1103 JL Amsterdam ZO<br>020-6002024 · App 06-31952199<br>info@ghabiangtravel.nl · ghabiangtravel.nl</div><div style="height:3px;background:#E3A72F;width:48px"></div></div></div></div></div>
+
+<div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;align-items:flex-start">
+<div style="flex:1;min-width:320px"><div style="font:500 12px 'JetBrains Mono';margin-bottom:8px">E-MAILHANDTEKENING</div>
+<div style="background:#fff;border-radius:12px;padding:24px;font-size:14px;line-height:1.5"><div>Met vriendelijke groet,</div><div style="font:800 17px 'Bricolage Grotesque';color:#1F5C45;margin-top:8px">[Naam medewerker]</div><div style="color:#55635B">Ghabiang Travel · sinds 1994</div><div style="margin:10px 0;height:3px;width:40px;background:#E3A72F"></div><div>020-6002024 · App 06-31952199<br>Annie Romeinplein 50, Amsterdam ZO<br><a href="#">ghabiangtravel.nl</a></div><div style="margin-top:10px;font-style:italic;color:#1F5C45">Wij beloven alleen wat wij waar kunnen maken!</div></div></div>
+<div style="flex:1.4;min-width:360px"><div style="font:500 12px 'JetBrains Mono';margin-bottom:8px">GEVELBORD / RAAMSTICKER</div>
+<div style="background:repeating-linear-gradient(0deg,#cfd6cd 0 3px,#d8ded6 3px 6px);border-radius:12px;padding:28px"><div style="background:#1F5C45;border-radius:10px;height:110px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:#fff"><div style="display:flex;align-items:center;gap:14px"><div style="width:62px;height:62px;border-radius:16px;background:#fff;color:#1F5C45;font:800 42px/62px 'Bricolage Grotesque';text-align:center">G</div><div><div style="font:800 40px/1 'Bricolage Grotesque'">Ghabiang Travel</div><div style="font:700 13px Figtree;letter-spacing:.3em;color:#E3A72F">REISBUREAU · SURINAME · ANTILLEN</div></div></div></div>
+<div style="display:flex;gap:16px;margin-top:16px;align-items:center"><div style="width:120px;height:120px;border-radius:50%;background:#fff;border:6px solid #1F5C45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 15px/1.15 'Bricolage Grotesque';color:#1F5C45">Welkom,<br>loop binnen<br><span style="font:600 11px Figtree">ma–vr 10–18u</span></div><div style="font-size:13px;background:#fff;padding:12px 16px;border-radius:10px">Raamsticker: openingstijden, Western Union-logo (alleen met toestemming) en WhatsApp-nummer.</div></div></div></div></div>
+</div></section>
+
+<!-- 12 CHECKLIST -->
+<section id="checklist" style="padding:96px 7vw;max-width:1280px;margin:0 auto">
+<div style="font:500 13px 'JetBrains Mono';color:#B4361F;letter-spacing:.1em">12 · TE CONTROLEREN DOOR KLANT</div>
+<h2 style="font:800 44px/1.1 'Bricolage Grotesque';margin:8px 0 32px">Aannames en beslissingen</h2>
+<div style="display:grid;gap:10px">
+<sc-for list="{{ checks }}" as="c" hint-placeholder-count="12"><div style="display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:16px;align-items:start;background:#fff;border:1px solid #D9DFD8;border-radius:14px;padding:16px 20px"><div style="width:22px;height:22px;border:2px solid #1F5C45;border-radius:6px;margin-top:2px"></div><div><b>{{ c.t }}</b><div style="font-size:15px;color:#55635B">{{ c.d }}</div></div><span style="font:600 12px 'JetBrains Mono';background:#E4EFE8;padding:4px 10px;border-radius:999px">{{ c.k }}</span></div></sc-for></div>
+</section>
+
+<footer style="background:#1B2822;color:#E4EFE8;padding:40px 7vw;font-size:14px">Ghabiang Travel · Annie Romeinplein 50, 1103 JL Amsterdam ZO · KvK 30092632 · Brandboek v1.0 concept</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const rgbOf = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+    const lum = h => { const [r,g,b] = rgbOf(h).map(v => { v/=255; return v<=.03928 ? v/12.92 : Math.pow((v+.055)/1.055,2.4); }); return .2126*r+.7152*g+.0722*b; };
+    const ratio = (a,b) => { const x=lum(a), y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+    const cmyk = h => { const [r,g,b]=rgbOf(h).map(v=>v/255); const k=1-Math.max(r,g,b); if(k>=1) return '0 0 0 100'; const f=v=>Math.round((1-v-k)/(1-k)*100); return [f(r),f(g),f(b),Math.round(k*100)].join(' '); };
+    const pal = [
+      ['Jungle','#1F5C45','Primair'],['Hibiscus','#B4361F','Accent · knoppen'],['Goud','#E3A72F','Accent · klein'],
+      ['Blad','#3E8A63','Illustratie'],['Mint','#E4EFE8','Achtergrond'],['Zand','#F6F3EC','Achtergrond'],
+      ['Wit','#FFFFFF','Vlak'],['Inkt','#1B2822','Tekst'],['Leisteen','#55635B','Tekst secundair'],['Lijn','#D9DFD8','Randen']];
+    const colors = pal.map(([name,hex,role]) => ({name,hex,role,rgb:rgbOf(hex).join(' '),cmyk:cmyk(hex),fg: lum(hex)>.35?'#1B2822':'#FFFFFF'}));
+    const pairs = [['#FFFFFF','#1F5C45','Wit op jungle'],['#FFFFFF','#B4361F','Wit op hibiscus (knop)'],['#1B2822','#E3A72F','Inkt op goud (label)'],['#E3A72F','#1F5C45','Goud op jungle'],['#1B2822','#F6F3EC','Inkt op zand'],['#55635B','#FFFFFF','Leisteen op wit'],['#1F5C45','#E4EFE8','Jungle op mint'],['#E3A72F','#FFFFFF','Goud op wit'],['#FFFFFF','#3E8A63','Wit op blad']];
+    const contrast = pairs.map(([fg,bg,label]) => { const r = ratio(fg,bg); return {fg,bg,label,ratio:r.toFixed(1),verdict: r>=7?'AAA':r>=4.5?'AA ✓':r>=3?'alleen grote tekst':'faalt'}; });
+    return {
+      colors, contrast,
+      nav: [['merk','Merk'],['positionering','Positionering'],['persoonlijkheid','Persoonlijkheid'],['tone','Tone of voice'],['logo','Logo'],['kleur','Kleur'],['typografie','Type'],['beeld','Beeld'],['grafisch','Grafisch'],['ui','UI'],['toepassingen','Toepassingen'],['checklist','Checklist']].map(([h,label])=>({href:'#'+h,label})),
+      research: [
+        {t:'Wat het is',d:'Gespecialiseerd in reizen naar en van Suriname en de Antillen, ook andere tropische bestemmingen. Kantoor Annie Romeinplein 50, “since 1994”.'},
+        {t:'Belofte',d:'“Wij beloven alleen wat wij waar kunnen maken!” Offerte binnen 24 uur. All-in tarieven, eerlijk over wachtlijsten, klanten bij naam bekend.'},
+        {t:'Toon nu',d:'Zakelijk en informatief, “u”, soms lange blokken tekst. Op de motto-pagina wel direct en eigenzinnig (“geen Aldi of Lidl onder de reisbureaus”).'},
+        {t:'Diensten',d:'Tickets, hotels, pakketreizen, vakantiehuizen, autoverhuur, tours en binnenlandse trips, groepsreizen, verzekeringen, vervoer van en naar de luchthaven, visum en Entree Fee, Western Union.'},
+        {t:'Wat klanten belangrijk vinden',d:'Eerlijke prijs zonder bijkomende kosten, kwaliteit boven laagste prijs, bijtijds bericht bij wijzigingen. Uit de site afgeleid, niet uit klantonderzoek.'},
+        {t:'Wat verouderd is',d:'Gemaakt met FrontPage, afbeeldingen als knoppen, actiepagina “last update: 14 may 2020”, uiteenlopende telefoonnummers en bankgegevens per pagina.'}],
+      values: [{n:'01',t:'Eerlijk',d:'Wij beloven alleen wat wij waar kunnen maken. Prijzen zijn all-in.'},{n:'02',t:'Persoonlijk',d:'Wij kennen onze klanten bij naam en zijn bereikbaar via telefoon, app en balie.'},{n:'03',t:'Deskundig',d:'Meer dan 30 jaar ervaring met Suriname en de Antillen.'},{n:'04',t:'Verbonden',d:'Wij staan dicht bij de gemeenschap waar wij voor werken.'}],
+      versus: [{a:'Anoniem formulier of chatbot',b:'Een medewerker die u bij naam kent, via telefoon, app of aan de balie'},{a:'Laagste prijs, bijkosten later',b:'All-in tarieven, zonder kosten achteraf'},{a:'Alle bestemmingen, geen specialisme',b:'Specialist in Suriname en de Antillen, inclusief visum, Entree Fee en tours'},{a:'Geen kantoor',b:'Kantoor in Amsterdam Zuidoost waar u binnen kunt lopen'},{a:'Wachtlijst of uitverkocht blijft onduidelijk',b:'Eerlijk bericht over wachtlijst en bijtijds contact bij wijzigingen'}],
+      persona: [{t:'Warm',y:'Welkom, geduldig, met aandacht voor familie.',n:'Slordig of te vrijblijvend.'},{t:'Eerlijk',y:'Duidelijk over prijs, wachtlijst en voorwaarden.',n:'Prijzen verbloemen of overdrijven.'},{t:'Deskundig',y:'Praktisch en concreet over visum, bagage en tijdsverschil.',n:'Belerend of vol jargon.'},{t:'Vertrouwd',y:'Rustig, consequent, al jaren hetzelfde adres.',n:'Hip of schreeuwerig.'}],
+      dos: ['Spreek aan met “u” en noem de klant bij naam','Begin met wat de klant wil weten, daarna de details','Noem altijd de all-in prijs en wat erin zit','Korte zinnen, vaste woorden: offerte, reserveren, vertrek','Sluit af met een duidelijke vervolgstap: bel, app of loop binnen'],
+      donts: ['“Jij/je”, slang of Engelse woorden waar Nederlands bestaat','Meerdere uitroeptekens of hoofdletters (“HAAST U!!!”)','Lage “vanaf”-prijzen zonder uitleg van extra kosten','Beloftes die we niet kunnen waarmaken','Lange alinea’s zonder tussenkopjes'],
+      voice: [{k:'WEBSITE',t:'Naar Suriname? Vraag vrijblijvend een offerte aan. U krijgt binnen 24 uur bericht van ons.'},{k:'WHATSAPP',t:'Goedemiddag mevrouw Linger, dank voor uw bericht. Ik heb twee opties voor 20 december voor u. Mag ik u even bellen?'},{k:'SOCIAL MEDIA',t:'Kerst bij familie in Paramaribo? Wij kijken graag met u mee. Loop binnen of app ons.'},{k:'ACTIE / LASTMINUTE',t:'Lastminute naar Paramaribo, vertrek volgende week. Nog enkele plekken, all-in vanaf € 649,-. Reserveer vandaag, dan bellen wij u direct.'}],
+      typeScale: [
+        {css:"800 56px/1.05 'Bricolage Grotesque'",sample:'H1 Naar Suriname',web:'56/62 px · 800',print:'36 pt'},
+        {css:"800 40px/1.1 'Bricolage Grotesque'",sample:'H2 Onze reizen',web:'40/44 px · 800',print:'26 pt'},
+        {css:"700 28px/1.2 'Bricolage Grotesque'",sample:'H3 Pakketreizen',web:'28/34 px · 700',print:'18 pt'},
+        {css:"700 22px/1.3 'Bricolage Grotesque'",sample:'H4 Wat is inbegrepen',web:'22/28 px · 700',print:'14 pt'},
+        {css:"400 18px/1.6 Figtree",sample:'Body: Wij zoeken voor u de beste reis.',web:'18/29 px · 400',print:'11 pt'},
+        {css:"700 17px Figtree",sample:'Knop: Offerte aanvragen',web:'17 px · 700',print:'11 pt'},
+        {css:"400 14px/1.5 Figtree",sample:'Kleine tekst: voorwaarden, kosten',web:'14/21 px · min.',print:'9 pt'}],
+      photos: ['familie, aankomst of afscheid','Paramaribo, houten gevels','rivier en boot in het binnenland','strand op de Antillen','medewerker met klant aan de balie','markt, eten, alledaags'],
+      icons: [{l:'Vliegtuig',r:'4px 14px 4px 14px'},{l:'Hotel',r:'3px'},{l:'Auto',r:'12px 12px 3px 3px'},{l:'Verzekering',r:'3px 3px 14px 14px'},{l:'Visum',r:'3px'},{l:'Tour',r:'50%'}],
+      tokens: [{k:'AFRONDING',v:'Knop 14 px\nVeld 12 px\nKaart 20 px'},{k:'SPACING (8-RASTER)',v:'8 · 16 · 24 · 32 · 48 · 96'},{k:'LAYOUT',v:'Max. breedte 1280 px\nSectie 96 px, mobiel 56 px'},{k:'AANRAKING',v:'Min. 48 × 48 px\nTelefoonnummer altijd tikbaar'}],
+      checks: [
+        {t:'Logo-bronbestand',d:'Vector of hoge resolutie van het huidige logo; huidige logo is niet beoordeeld.',k:'ontbreekt'},
+        {t:'Akkoord op nieuw logo-voorstel',d:'“G” met gouden ster, of liever een ander icoon? Moet het huidige logo herkenbaar blijven?',k:'beslissing'},
+        {t:'Kleuren',d:'Is de gekozen palet (jungle, hibiscus, goud) acceptabel, of zijn er huiskleuren die behouden moeten blijven?',k:'beslissing'},
+        {t:'Doelgroep',d:'Surinaamse en Antilliaanse gemeenschap plus Nederlanders die Suriname ontdekken; leeftijd 35+, telefoon en WhatsApp.',k:'aanname – controleren'},
+        {t:'Visie en missie',d:'Formulering is afgeleid uit de site; eigen woorden van de eigenaar gewenst.',k:'aanname – controleren'},
+        {t:'Merkverhaal',d:'Oprichter, ontstaan van de naam “Ghabiang”, de eigen band met Suriname.',k:'ontbreekt'},
+        {t:'Tagline',d:'“…tijd voor vakantie” staat in de huidige site. Behouden of vervangen door het motto?',k:'beslissing'},
+        {t:'Contactgegevens',d:'Site noemt 06-31952199 (home) en 06-49320100 (andere pagina’s). Welk nummer is actueel? Bankgegevens verschillen per pagina.',k:'controleren'},
+        {t:'Openingstijden',d:'Werkdagen 10–18 u, zaterdag 11–18 u, Western Union op zaterdag 13–18 u.',k:'controleren'},
+        {t:'Partners en tourmerken',d:'Mogen logo’s van KLM, SLM, Western Union, Arinze Tours en Tukunari Tours worden getoond?',k:'beslissing'},
+        {t:'Prijzen in voorbeelden',d:'€ 649 is een voorbeeld, geen aanbod. Actie met 2020-data op de site is verouderd.',k:'controleren'},
+        {t:'Fotomateriaal',d:'Eigen foto’s van kantoor, team, klanten en reizen; fotograaf of fotoshoot?',k:'ontbreekt'},
+        {t:'Taal',d:'Alleen Nederlands, of ook Engels of Sranan voor sociale media?',k:'beslissing'},
+        {t:'Sociale kanalen en website-wensen',d:'Welke kanalen zijn actief? Online boeken of alleen offerte-aanvraag?',k:'ontbreekt'}]
+    };
+  }
+}
+</script>
+</body>
+</html>
