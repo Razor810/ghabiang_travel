@@ -22,9 +22,9 @@
       $('#svcGrid').innerHTML = svcs.map(([i, t, d, h]) => `<a class="card svc" href="#${h}"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg></div><h4>${t}</h4><p>${d}</p></a>`).join('');
       const deals = [
         ['t-r', 'Actie', 'Amsterdam – Paramaribo retour', 'SLM · 7 dagen t/m 3 maanden · 2 × 25 kg', '#2B7058'],
-        ['t-g', 'Lastminute', 'Vertrek binnen 2 weken', 'Nog enkele plekken · KLM of SLM', '#3E8A63'],
+        ['t-g', 'Lastminute', 'Vertrek binnen 2 weken', 'informeren over de beschikbaarheid · KLM of SLM', '#3E8A63'],
         ['t-j', 'Feestdagen', 'December in Suriname', 'Boek vroeg: goedkope plaatsen gaan snel', '#256650']];
-      $('#deals').innerHTML = deals.map(([c, l, t, m, bg]) => `<article class="deal"><div class="ph" style="background:repeating-linear-gradient(135deg,${bg} 0 16px,#1F5C45 16px 32px)"><span class="tag ${c}">${l}</span></div><div class="bd"><h4>${t}</h4><div class="meta">${m}</div><div class="row"><span class="price" style="font-size:18px">Prijs op aanvraag</span><a class="btn r" href="#offerte" style="min-height:46px;padding:0 18px">Reserveren</a></div></div></article>`).join('');
+      $('#deals').innerHTML = deals.map(([c, l, t, m, bg]) => `<article class="deal"><div class="ph" style="background:repeating-linear-gradient(135deg,${bg} 0 16px,#1F5C45 16px 32px)"><span class="tag ${c}">${l}</span></div><div class="bd"><h4>${t}</h4><div class="meta">${m}</div><div class="row"><span class="price" style="font-size:18px">Prijs op aanvraag</span><a class="btn r" href="#contact" style="min-height:46px;padding:0 18px">Meer informatie</a></div></div></article>`).join('');
       const tours = [
         ['Anaula Nature Resort', 'Boven-Suriname', '3 of 4 dagen', 'Vervoer per bus of vliegtuig'],
         ['Awarradam', 'Gran Rio', '4 of 5 dagen', 'Te combineren met Palumeu of Kasikasima'],
@@ -48,10 +48,9 @@
         ['Zijn er nog seizoenen bij SLM?', 'In principe niet meer. Wel zijn de goedkopere tickets in vakantieperiodes beperkt of niet beschikbaar.'],
         ['Kan ik ook gewoon langskomen?', 'Ja, graag. Ons kantoor aan het Annie Romeinplein 50 in Amsterdam Zuidoost is open op werkdagen en zaterdag.']];
       $('#faq').innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-      const kinds = ['Vliegticket', 'Pakketreis', 'Hotel of vakantiehuis', 'Tour binnenland', 'Groepsreis', 'Autohuur', 'Reisverzekering', 'Hulp bij visum'];
-      $('#chips').innerHTML = kinds.map((k, i) => `<label><input type="checkbox" value="${k}" ${i === 0 ? 'checked' : ''}> ${k}</label>`).join('');
+      
 
-      const pages = ['home', 'reizen', 'tours', 'suriname', 'diensten', 'offerte', 'contact'];
+      const pages = ['home', 'reizen', 'tours', 'suriname', 'diensten', 'contact'];
       function show() {
         const h = (location.hash || '#home').slice(1);
         const p = pages.includes(h) ? h : 'home';
@@ -62,18 +61,4 @@
       }
       window.addEventListener('hashchange', show); show();
       $('#menuBtn').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', String(o)); });
-
-      $('#quick').addEventListener('submit', e => { e.preventDefault(); $('#fFrom').value = $('#qFrom').value; $('#fTo').value = $('#qTo').value; $('#fDep').value = $('#qDate').value; $('#fPax').value = $('#qPax').value || 1; location.hash = 'offerte'; });
-
-      const fields = [['lName', 'fName', v => v.trim().length > 1], ['lTel', 'fTel', v => v.replace(/\D/g, '').length >= 9], ['lMail', 'fMail', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)]];
-      $('#offForm').addEventListener('submit', e => {
-        e.preventDefault(); let ok = true;
-        for (const [l, f, t] of fields) { const good = t($('#' + f).value); $('#' + l).classList.toggle('bad', !good); if (!good && ok) { $('#' + f).focus(); ok = false; } }
-        if (!ok) return;
-        const kies = [...document.querySelectorAll('#chips input:checked')].map(i => i.value).join(', ') || '–';
-        const txt = `Offerteaanvraag Ghabiang Travel\n\nBoeken: ${kies}\nVan: ${$('#fFrom').value}\nNaar: ${$('#fTo').value}\nVertrek: ${$('#fDep').value || 'flexibel'}\nTerug: ${$('#fRet').value || 'flexibel'}\nPersonen: ${$('#fPax').value}\n\nNaam: ${$('#fName').value}\nTelefoon: ${$('#fTel').value}\nE-mail: ${$('#fMail').value}\nTerugbellen: ${$('#fCall').checked ? 'ja' : 'nee'}\n\nWensen: ${$('#fMsg').value || '–'}`;
-        $('#out').textContent = txt; $('#offForm').style.display = 'none'; $('#done').classList.add('on'); $('#done').scrollIntoView({ block: 'start' });
-      });
-      $('#editBtn').addEventListener('click', () => { $('#done').classList.remove('on'); $('#offForm').style.display = ''; });
-      $('#copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#out').textContent); $('#copyMsg').textContent = 'Gekopieerd.'; } catch (err) { $('#copyMsg').textContent = 'Kopiëren lukt hier niet. Selecteer de tekst en kopieer hem handmatig.'; } });
     }

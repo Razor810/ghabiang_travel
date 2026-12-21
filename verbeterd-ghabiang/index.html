@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghabiang Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ssc/style.css">
+</head>
+
+<body>
+  <div class="top">
+    <div class="wrap">
+      <span>Sinds 1994 · Annie Romeinplein 50, Amsterdam Zuidoost</span>
+      <span>Bel <a href="tel:+31206002024">020-6002024</a> · App <a
+          href="https://wa.me/31631952199">06-31952199</a></span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#home" aria-label="Ghabiang Travel, naar de homepage">
+        <span class="tile">G<i></i></span>
+        <span class="wm"><b>Ghabiang</b><small>TRAVEL · SINDS 1994</small></span>
+      </a>
+
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+
+      <nav class="main" id="nav" aria-label="Hoofdmenu">
+        <a href="#home">Home</a>
+        <a href="#reizen">Reizen</a>
+        <a href="#tours">Tours</a>
+        <a href="#suriname">Suriname &amp; visum</a>
+        <a href="#diensten">Diensten</a>
+      </nav>
+
+      <div class="hcta">
+        <a class="btn r" href="#contact">Neem contact op</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="page" id="home">
+      <div class="hero">
+        <div class="wrap">
+          <div>
+            <h1>Naar Suriname? Wij regelen het persoonlijk.</h1>
+            <p class="sub">
+              Vliegtickets, hotels, tours en hulp bij visum en Entry Fee.
+              All-in tarieven, offerte binnen 24 uur en een kantoor waar u
+              gewoon binnen kunt lopen.
+            </p>
+            <a class="btn r" href="#contact">Neem contact op</a>
+            <a class="btn w" href="#reizen">Bekijk onze reizen</a>
+          </div>
+
+          <svg class="scene" viewBox="0 0 600 440" role="img"
+            aria-label="Illustratie van een houten koloniaal huis in Paramaribo met palmbomen aan de rivier en een vliegtuig in de lucht">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F6E3B8" />
+                <stop offset="1" stop-color="#F6F3EC" />
+              </linearGradient>
+              <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7A9B8A" />
+                <stop offset="1" stop-color="#4F7A66" />
+              </linearGradient>
+              <g id="palm">
+                <path d="M0 0 C4 -40 2 -80 8 -120" stroke="#6B4E2E" stroke-width="7" fill="none" />
+                <g fill="#2B7058">
+                  <ellipse cx="8" cy="-120" rx="44" ry="10" transform="rotate(-25 8 -120)" />
+                  <ellipse cx="8" cy="-120" rx="44" ry="10" transform="rotate(25 8 -120)" />
+                  <ellipse cx="8" cy="-120" rx="40" ry="9" transform="rotate(-70 8 -120)" />
+                  <ellipse cx="8" cy="-120" rx="40" ry="9" transform="rotate(70 8 -120)" />
+                </g>
+              </g>
+            </defs>
+
+            <rect width="600" height="440" fill="url(#sky)" />
+            <circle cx="470" cy="110" r="52" fill="#E3A72F" opacity=".9" />
+
+            <g class="plane">
+              <path
+                d="M120 92 l70 -6 l22 -18 h10 l-10 20 l40 -3 l12 -10 h7 l-6 12 l-6 8 l-56 5 l-20 20 h-10 l8 -18 l-58 5z"
+                fill="#1F5C45" />
+            </g>
+
+            <path d="M0 300 Q150 270 300 290 T600 280 V440 H0z" fill="#3E8A63" />
+            <rect x="0" y="350" width="600" height="90" fill="url(#riv)" />
+            <path d="M40 380 h120 M260 400 h90 M430 372 h110" stroke="#E4EFE8" stroke-width="3" stroke-linecap="round"
+              opacity=".6" />
+            <path d="M180 400 q40 18 90 0 l-10 12 h-70z" fill="#6B4E2E" />
+
+            <g>
+              <polygon points="210,170 380,170 400,215 190,215" fill="#B4361F" />
+              <polygon points="215,175 375,175 390,208 200,208" fill="#C9472F" />
+              <rect x="200" y="215" width="190" height="130" fill="#FFFFFF" />
+              <rect x="200" y="338" width="190" height="10" fill="#D9DFD8" />
+              <g fill="#1F5C45">
+                <rect x="220" y="232" width="30" height="40" rx="2" />
+                <rect x="280" y="232" width="30" height="40" rx="2" />
+                <rect x="340" y="232" width="30" height="40" rx="2" />
+                <rect x="220" y="290" width="30" height="40" rx="2" />
+                <rect x="340" y="290" width="30" height="40" rx="2" />
+                <rect x="280" y="288" width="30" height="57" rx="2" />
+              </g>
+              <path d="M200 280 h190" stroke="#D9DFD8" stroke-width="4" />
+              <polygon points="265,170 325,170 295,140" fill="#982B18" />
+            </g>
+
+            <use href="#palm" transform="translate(120 348)" />
+            <use href="#palm" transform="translate(450 352) scale(1.15)" />
+            <use href="#palm" transform="translate(520 345) scale(.8)" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="trust">
+        <div class="wrap">
+          <div><b>Sinds 1994</b><span>Meer dan 30 jaar specialist in Suriname en de Antillen</span></div>
+          <div><b>Binnen 24 uur</b><span>Mail uw reisplannen, u krijgt binnen een dag een offerte</span></div>
+          <div><b>All-in tarieven</b><span>Ticket, belastingen en toeslagen inbegrepen</span></div>
+          <div><b>Loop binnen</b><span>Persoonlijk advies aan de balie in Amsterdam Zuidoost</span></div>
+        </div>
+      </div>
+
+      <section class="band">
+        <div class="wrap">
+          <div class="kicker">Wat wij voor u regelen</div>
+          <h2>Alles voor uw reis, onder één dak</h2>
+          <div class="grid" style="margin-top:32px" id="svcGrid"></div>
+        </div>
+      </section>
+
+      <section class="band" style="background:var(--mint)">
+        <div class="wrap">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px">
+            <div>
+              <div class="kicker">Acties en lastminutes</div>
+              <h2>Actuele aanbiedingen</h2>
+            </div>
+            <a class="btn o" href="#contact">Vraag de actuele prijs</a>
+          </div>
+          <p class="note">
+            Ontdek onze reismogelijkheden en laat u inspireren voor uw volgende reis naar Suriname.
+          </p>
+          <div class="grid" style="margin-top:24px" id="deals"></div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <div class="kicker">Zo werkt het</div>
+          <h2>In drie stappen op reis</h2>
+
+          <div class="steps" style="margin-top:32px">
+            <div class="step">
+              <h4>Vertel ons uw plannen</h4>
+              <p style="color:var(--lei);margin-top:6px">
+                Via het formulier, per mail, WhatsApp of gewoon aan de balie.
+                Waar wilt u heen, wanneer en met hoeveel personen?
+              </p>
+            </div>
+            <div class="step">
+              <h4>Offerte binnen 24 uur</h4>
+              <p style="color:var(--lei);margin-top:6px">
+                U krijgt een all-in voorstel. Is een vlucht vol, dan zeggen wij
+                eerlijk of een wachtlijst kans maakt.
+              </p>
+            </div>
+            <div class="step">
+              <h4>Reserveren en vertrekken</h4>
+              <p style="color:var(--lei);margin-top:6px">
+                Wij bevestigen telefonisch en houden u op de hoogte als er iets
+                verandert aan uw reis.
+              </p>
+            </div>
+          </div>
+
+          <div class="motto" style="margin-top:48px">
+            <q>Wij beloven alleen wat wij waar kunnen maken!</q>
+            <a class="btn w" href="#contact">Kom langs op kantoor</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" style="background:#fff">
+        <div class="wrap g2" style="align-items:start">
+          <div>
+            <div class="kicker">Ontdek het binnenland</div>
+            <h2 id="toursbinnenland">Tours door Suriname</h2>
+            <p class="lead" style="margin-top:14px">
+              Bekijk het tourprogramma van Ghabiang Travel en ontdek de
+              verschillende mogelijkheden voor dagtours en meerdaagse reizen
+              door het binnenland.
+            </p>
+            <a class="btn g" href="#tours" style="margin-top:24px">Bekijk alle tours</a>
+          </div>
+          <div class="grid" id="tourTeaser"></div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap" style="max-width:900px">
+          <div class="kicker">Veelgestelde vragen</div>
+          <h2 style="margin-bottom:24px">Goed om te weten</h2>
+          <div id="faq"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- REIZEN -->
+    <section class="page" id="reizen">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Reizen</div>
+          <h1>Reizen naar Suriname en de regio</h1>
+          <p class="lead" style="margin-top:14px">
+            Losse tickets, complete pakketreizen of een groepsreis op maat.
+            Wij stellen het samen zoals u het wilt.
+          </p>
+        </div>
+      </div>
+
+      <section class="band">
+        <div class="wrap">
+          <h2 id="vliegtickets">Vliegtickets</h2>
+
+          <div class="g2" style="margin-top:24px">
+            <div class="card">
+              <h3>Van Nederland naar Suriname</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Retourtickets Amsterdam – Paramaribo met KLM en SLM.
+                Altijd all-in: ticket, luchthavenbelasting, brandstoftoeslag
+                en reserveringskosten.
+              </p>
+              <a class="btn r" href="#contact" style="margin-top:20px">Vraag een ticketprijs</a>
+            </div>
+
+            <div class="card">
+              <h3>Van Suriname naar Nederland</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Familie of vrienden naar Nederland halen? Wij boeken het ticket
+                en helpen bij het visum en de reisverzekering.
+              </p>
+              <a class="btn o" href="#suriname" style="margin-top:20px">Lees over het visum</a>
+            </div>
+          </div>
+
+          <h2 style="margin-top:72px" id="pakketreizen">Pakketreizen</h2>
+          <p class="lead" style="margin-top:10px">
+            Een pakketreis bestaat uit een vlucht naar Suriname en een
+            accommodatie. U kunt kiezen uit een hotel, appartement of
+            vakantiehuis. Daarnaast kunt u uw reis uitbreiden met één of
+            meerdere tours in het binnenland.
+          </p>
+
+          <div class="grid" style="margin-top:24px">
+            <div class="card">
+              <span class="tag t-j">Pakket A</span>
+              <h3 style="margin-top:14px">Hotel</h3>
+              <p style="color:var(--lei);margin-top:6px">
+                Kies uit verschillende hotels in Suriname, waaronder
+                Krasnapolsky, Torarica, Residence Inn en Eco Resort Inn.
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="tag t-j">Pakket B</span>
+              <h3 style="margin-top:14px">Appartement</h3>
+              <p style="color:var(--lei);margin-top:6px">
+                Meer ruimte en eigen keuken, ideaal voor een langer verblijf.
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="tag t-j">Pakket C</span>
+              <h3 style="margin-top:14px">Vakantiehuis</h3>
+              <p style="color:var(--lei);margin-top:6px">
+                Een eigen huis voor het hele gezin.
+              </p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:20px">
+            <h4>Uitstapje in de regio</h4>
+            <p style="color:var(--lei);margin-top:6px">
+              Tijdens uw verblijf in Suriname kunt u ook een uitstapje maken
+              naar Curaçao, Aruba, Trinidad of Belém. Wij helpen u graag bij
+              het organiseren van deze reis.
+
+              De extra kosten zijn afhankelijk van de bestemming, beschikbare
+              boekingsklasse en eventuele toeslagen. De goedkoopste tarieven
+              zijn niet altijd beschikbaar.
+            </p>
+          </div>
+
+          <h2 style="margin-top:72px" id="groepsreizen">Groepsreizen en themareizen</h2>
+
+          <div class="g2" style="margin-top:24px">
+            <div class="card">
+              <p>
+                Ghabiang Travel organiseert het hele jaar door groepsreizen
+                naar Suriname. U kunt zelf uw reisdatum kiezen. Een standaardreis
+                bestaat uit zes hotelovernachtingen en kan worden uitgebreid
+                met verschillende tours. U bepaalt zelf welke uitstapjes u
+                aan uw reis wilt toevoegen.
+              </p>
+              <ul class="ok">
+                <li>Stadstour Paramaribo</li>
+                <li>Galibi met oversteek naar Frans-Guyana</li>
+                <li>Nickerie met Vogelparadijs Bigipan</li>
+                <li>Plantagetour per boot in Commewijne</li>
+                <li>Overbridge en Jodensavanne</li>
+                <li>Binnenlandtour: stroomversnellingen, sula's en marroncultuur</li>
+              </ul>
+            </div>
+
+            <div class="card" style="background:var(--jungle);color:#fff;border:0">
+              <h3>Themareis op maat</h3>
+              <p style="margin-top:10px;color:#E4EFE8">
+                Voor beroepsgroepen die collega's in Suriname willen ontmoeten,
+                kennis willen delen of samenwerken. Wij stellen het programma
+                samen met u op.
+              </p>
+              <a class="btn r" href="#contact" style="margin-top:24px">Groep aanmelden</a>
+            </div>
+          </div>
+
+          <h2 style="margin-top:72px" id="hotelsenvakantiehuizen">Hotels en vakantiehuizen</h2>
+          <p class="lead" style="margin-top:10px">
+            Alleen een verblijf nodig? Ghabiang Travel bemiddelt bij het
+            reserveren van hotels, appartementen en vakantiehuizen in
+            Suriname en de Antillen.
+
+            Wij helpen u graag bij het vinden van een accommodatie die
+            aansluit op uw wensen en budget. Neem contact met ons op voor
+            de beschikbaarheid en een vrijblijvende prijsopgave.
+          </p>
+          <a class="btn g" href="#contact" style="margin-top:20px">Verblijf aanvragen</a>
+        </div>
+      </section>
+    </section>
+    <!-- TOURS -->
+    <section class="page" id="tours">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Tours</div>
+          <h1>Binnenlandse trips in Suriname</h1>
+          <p class="lead" style="margin-top:14px">
+            Ontdek het tourprogramma van Ghabiang Travel en bekijk de
+            verschillende mogelijkheden voor dagtours en meerdaagse reizen.
+          </p>
+        </div>
+      </div>
+
+      <section class="band">
+        <div class="wrap">
+          <div class="scroll">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Tour</th>
+                  <th>Gebied</th>
+                  <th>Duur</th>
+                  <th>Bijzonder</th>
+                </tr>
+              </thead>
+              <tbody id="tourRows"></tbody>
+            </table>
+          </div>
+
+          <div class="motto" style="margin-top:40px">
+            <div>
+              <h3>Twijfelt u welke tour bij u past?</h3>
+              <p style="margin-top:8px;color:#E4EFE8">
+                Wij bieden combinaties aan, zoals Awarradam met Palumeu
+                of Kasikasima en Jaw Jaw met Kumalu. Neem contact met ons
+                op voor de actuele mogelijkheden.
+              </p>
+            </div>
+            <a class="btn r" href="#contact">Vraag advies</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- SURINAME -->
+    <section class="page" id="suriname">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Suriname &amp; visum</div>
+          <h1>Ontdek Suriname</h1>
+          <p class="lead" style="margin-top:14px">
+            Een tropisch land vol natuur, cultuur, gastvrijheid en avontuur.
+            Ontdek Suriname en bereid uw reis goed voor met de praktische
+            informatie van Ghabiang Travel.
+          </p>
+        </div>
+      </div>
+
+      <!-- ONTDEK SURINAME -->
+      <section class="band">
+        <div class="wrap">
+          <h2>De republiek Suriname</h2>
+
+          <p class="lead" style="margin-top:14px">
+            Suriname ligt aan de noordkust van Zuid-Amerika en staat bekend
+            om zijn uitgestrekte regenwouden, bijzondere cultuur,
+            indrukwekkende rivieren en gastvrije bevolking.
+            De hoofdstad Paramaribo vormt het centrum van het land.
+          </p>
+
+          <div class="g2" style="margin-top:32px">
+            <div class="card">
+              <h3>Ligging</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Suriname grenst aan Guyana in het westen, Frans-Guyana
+                in het oosten en Brazilië in het zuiden.
+                In het noorden ligt de Atlantische Oceaan.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Land en bevolking</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Suriname heeft een oppervlakte van ongeveer 163.820 km².
+                Het land is relatief dunbevolkt en een groot deel bestaat
+                uit tropisch bos en natuurgebied.
+                Suriname telt ongeveer 640.000 inwoners.
+              </p>
+              <p style="color:var(--lei);margin-top:8px">
+                De hoofdstad is Paramaribo.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid" style="margin-top:24px">
+            <div class="card">
+              <h3>De Surinaamse vlag</h3>
+              <div style="font-size:64px;text-align:center; margin-top:5px; margin-bottom:10px"><img
+                  src="assets/suriname.png" alt="Surinaamse vlag" style="width:150px;height:auto"></div>
+              <p style="color:var(--lei)">
+                De groene kleur staat voor de vruchtbaarheid van het land
+                en hoop. Wit symboliseert vrijheid en recht.
+                Rood staat voor liefde en vooruitgang.
+                De gele ster staat voor eenheid en een gouden toekomst.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Talen</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Nederlands is de officiële taal van Suriname.
+                Daarnaast wordt Sranantongo veel gesproken.
+                Ook Hindi, Javaans, verschillende Marrontalen,
+                Chinees en andere talen maken deel uit van
+                de rijke taalcultuur van het land.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KLIMAAT EN SEIZOENEN -->
+      <section class="band" style="background:var(--mint)">
+        <div class="wrap">
+          <h2>Klimaat en seizoenen</h2>
+
+          <p class="lead" style="margin-top:14px">
+            Suriname heeft een tropisch klimaat met warme temperaturen
+            gedurende het hele jaar. Het weer wordt vooral bepaald
+            door de afwisseling van regen- en droge perioden.
+          </p>
+
+          <div class="grid" style="margin-top:28px">
+            <div class="card">
+              <h3>Kleine regentijd</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Begin december tot begin februari.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Kleine droge tijd</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Begin februari tot eind april.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Grote regentijd</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Eind april tot midden augustus.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Grote droge tijd</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Midden augustus tot begin december.
+              </p>
+            </div>
+          </div>
+
+          <p class="note" style="margin-top:20px">
+            De overgang tussen de seizoenen kan variëren.
+            Ook tijdens de droge perioden kunnen er tropische buien vallen.
+          </p>
+        </div>
+      </section>
+
+      <!-- PRAKTISCHE INFORMATIE -->
+      <section class="band">
+        <div class="wrap">
+          <h2>Praktische informatie</h2>
+
+          <div class="grid" style="margin-top:28px">
+            <div class="card">
+              <h3>Tijdverschil</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Suriname heeft een tijdzone van UTC−3 en gebruikt
+                geen zomer- of wintertijd. Het tijdverschil met Nederland
+                bedraagt 4 uur tijdens de Nederlandse wintertijd en
+                5 uur tijdens de Nederlandse zomertijd.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Munteenheid</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                De officiële munteenheid is de Surinaamse dollar (SRD).
+                Informeer vooraf naar de actuele wisselkoers en de
+                mogelijkheden om met uw bankpas of creditcard te betalen.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Voeding</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                De Surinaamse keuken is zeer gevarieerd.
+                Probeer onder andere roti, pom, nasi, bami,
+                moksie alesi en andere lokale gerechten.
+                De verschillende culturen hebben ieder hun eigen
+                smaken en specialiteiten.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Kleding</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Neem luchtige kleding mee die geschikt is voor
+                warme temperaturen. Tijdens uitstapjes in het
+                binnenland zijn comfortabele schoenen en
+                praktische kleding aan te raden.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REISBENODIGDHEDEN -->
+      <section class="band" style="background:var(--mint)">
+        <div class="wrap">
+          <h2>Wat neemt u mee?</h2>
+
+          <p class="lead" style="margin-top:14px">
+            Een goede voorbereiding maakt uw reis een stuk comfortabeler.
+            Denk bij het inpakken aan de volgende benodigdheden:
+          </p>
+
+          <div class="g2" style="margin-top:28px">
+            <div class="card">
+              <h3>Kleding en persoonlijke spullen</h3>
+              <ul class="ok">
+                <li>Luchtige kleding</li>
+                <li>Comfortabele schoenen</li>
+                <li>Sandalen of slippers</li>
+                <li>Zwemkleding</li>
+                <li>Regenkleding</li>
+                <li>Zonnebril en pet of hoed</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Voor onderweg</h3>
+              <ul class="ok">
+                <li>Zonnebrandmiddel</li>
+                <li>Muggenwerend middel</li>
+                <li>Camera of telefoon</li>
+                <li>Zaklamp</li>
+                <li>Persoonlijke medicatie</li>
+                <li>Paspoort en reisdocumenten</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REIZEN NAAR SURINAME -->
+      <section class="band">
+        <div class="wrap">
+          <h2>Reizen naar Suriname</h2>
+
+          <p class="lead" style="margin-top:14px">
+            Gaat u naar Suriname voor vakantie, familiebezoek
+            of een rondreis? Controleer vóór vertrek altijd
+            welke reisdocumenten en toelatingseisen voor uw
+            nationaliteit en reisdoel gelden.
+          </p>
+
+          <div class="g2" style="margin-top:28px">
+            <div class="card">
+              <h3>Reisdocumenten</h3>
+              <ul class="ok">
+                <li>Een geldig paspoort dat bij aankomst nog minimaal 6 maanden geldig is</li>
+                <li>Een Entry Fee-voucher of e-visum, afhankelijk van uw nationaliteit</li>
+                <li>Een retour- of doorreisticket, indien vereist</li>
+                <li>Het Immigration &amp; Customs Form (ICF)</li>
+                <li>Een bewijs van gelekoortsvaccinatie, indien vereist</li>
+                <li>Eventuele aanvullende documenten afhankelijk van uw reisdoel</li>
+              </ul>
+
+              <p class="note" style="margin-top:16px">
+                De vereisten kunnen verschillen per nationaliteit,
+                reisdoel en persoonlijke situatie.
+                Controleer vóór vertrek altijd de actuele voorwaarden.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3 id="visumenentry">Entry Fee en ICF</h3>
+
+              <p style="color:var(--lei);margin-top:8px">
+                Voor toeristische reizen en familiebezoek gelden verschillende
+                inreisvoorwaarden, afhankelijk van uw nationaliteit.
+                Veel reizigers moeten vooraf een Entry Fee betalen en een
+                Entry Fee-voucher kunnen tonen bij vertrek naar Suriname.
+              </p>
+
+              <p style="color:var(--lei);margin-top:8px">
+                Voor bepaalde nationaliteiten is een e-visum vereist.
+                Er bestaan daarnaast uitzonderingen voor specifieke groepen
+                reizigers, bijvoorbeeld houders van bepaalde Surinaamse
+                documenten en bepaalde diplomatieke paspoorten.
+              </p>
+
+              <p style="color:var(--lei);margin-top:8px">
+                Controleer daarom altijd vooraf welke regeling voor uw
+                nationaliteit en reisdoel geldt. De aanvraag en betaling
+                verlopen via het officiële online portaal van VFS Global.
+              </p>
+              <p style="color:var(--lei);margin-top:8px">
+                Het Immigration &amp; Customs Form (ICF) is verplicht voor
+                alle passagiers die van en naar Suriname reizen.
+                Het formulier kan vanaf 7 dagen vóór aankomst en vertrek
+                online worden ingevuld.
+              </p>
+
+              <p style="color:var(--lei);margin-top:8px">
+                Na het invullen ontvangt u een QR-code.
+                Bewaar deze op uw telefoon of print hem uit, zodat u
+                deze bij aankomst en vertrek kunt tonen.
+              </p>
+
+              <a class="btn o" href="https://icf.sr/" target="_blank" rel="noopener noreferrer" style="margin-top:20px">
+                ICF-formulier invullen
+              </a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:24px">
+            <h3>Controleer de actuele reisvoorwaarden</h3>
+
+            <p style="color:var(--lei);margin-top:8px">
+              Reisvoorwaarden kunnen veranderen.
+              Controleer daarom vóór vertrek de officiële informatie
+              over visa, Entry Fee, paspoortvoorwaarden,
+              gezondheid en overige toelatingseisen.
+            </p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+              <a class="btn g" href="https://suriname.vfsevisa.com/suriname/online/" target="_blank"
+                rel="noopener noreferrer">
+                Entry Fee en e-visum regelen
+              </a>
+
+              <a class="btn o" href="https://icf.sr/icf-requirements/" target="_blank" rel="noopener noreferrer">
+                Officiële ICF- en inreiseisen
+              </a>
+
+              <a class="btn o" href="https://www.nederlandwereldwijd.nl/reisadvies/suriname" target="_blank"
+                rel="noopener noreferrer">
+                Nederlands reisadvies
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISUM NEDERLAND -->
+      <section class="band" style="background:var(--mint)">
+        <div class="wrap">
+          <h2>Visum voor Nederland</h2>
+
+          <p class="lead" style="margin-top:14px">
+            Wilt u familie of vrienden uit Suriname naar Nederland
+            laten komen voor een bezoek? Voor een verblijf van
+            maximaal 90 dagen is afhankelijk van de nationaliteit
+            een Schengenvisum nodig.
+            Ghabiang Travel kan u helpen bij de voorbereiding van
+            de aanvraag en het verzamelen van de benodigde documenten.
+          </p>
+
+          <div class="steps" style="margin-top:28px">
+            <div class="step">
+              <h4>1. Voorbereiding</h4>
+              <p style="color:var(--lei);margin-top:6px">
+                Bespreek de reisplannen en controleer welke documenten
+                nodig zijn voor de aanvrager en de referent.
+              </p>
+            </div>
+
+            <div class="step">
+              <h4>2. Documenten verzamelen</h4>
+              <p style="color:var(--lei);margin-top:6px">
+                Verzamel de benodigde bewijsstukken, zoals gegevens
+                over de reis, verblijf, financiële situatie en
+                eventuele garantstelling.
+              </p>
+            </div>
+
+            <div class="step">
+              <h4>3. Aanvraag indienen</h4>
+              <p style="color:var(--lei);margin-top:6px">
+                De aanvraag wordt volgens de geldende procedure
+                ingediend. Wij kunnen u helpen met de voorbereiding
+                en het controleren van de documenten.
+              </p>
+            </div>
+          </div>
+          <p class="note" style="margin-top:20px">
+            Een Schengenvisum kan maximaal 6 maanden vóór de reis
+            worden aangevraagd. Dien de aanvraag uiterlijk 15
+            kalenderdagen vóór vertrek in. De aanvraag wordt
+            beoordeeld door de bevoegde autoriteiten; goedkeuring
+            kan niet worden gegarandeerd.
+          </p>
+
+          <div class="g2" style="margin-top:32px">
+            <div class="card">
+              <h3>Voor de referent</h3>
+              <ul class="ok">
+                <li>Gegevens van de referent</li>
+                <li>Eventuele garantstelling of uitnodiging</li>
+                <li>Bewijsstukken van inkomen, indien vereist</li>
+                <li>Eventuele werkgeversverklaring</li>
+                <li>Overige documenten volgens de aanvraagprocedure</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Voor de aanvrager</h3>
+              <ul class="ok">
+                <li>Geldig paspoort</li>
+                <li>Pasfoto volgens de geldende eisen</li>
+                <li>Gegevens over de reis en het verblijf</li>
+                <li>Bewijsstukken over de persoonlijke situatie</li>
+                <li>Overige documenten volgens de aanvraagprocedure</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="note" style="margin-top:20px">
+            De benodigde documenten, kosten, voorwaarden en
+            behandelingstijden zijn afhankelijk van de aanvraag.
+            Controleer altijd de actuele officiële eisen.
+            Een visumaanvraag kan worden afgewezen.
+          </p>
+
+          <div class="card" style="margin-top:24px">
+            <h3>Hulp bij uw visumaanvraag</h3>
+
+            <p style="color:var(--lei);margin-top:8px">
+              Heeft u hulp nodig bij het voorbereiden van een
+              visumaanvraag of wilt u weten welke documenten
+              u moet verzamelen? Neem contact met ons op.
+              Wij bespreken graag wat wij voor u kunnen betekenen.
+            </p>
+
+            <a class="btn r" href="#contact" style="margin-top:20px">
+              Vraag hulp bij uw aanvraag
+            </a>
+
+            <p>
+              Bekijk ook de officiële informatie over het aanvragen
+              van een Schengenvisum vanuit Suriname.
+            </p>
+
+            <a href="https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-suriname"
+              target="_blank" rel="noopener noreferrer">
+              Bekijk de officiële visuminformatie
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOURS -->
+      <section class="band">
+        <div class="wrap g2" style="align-items:center">
+          <div>
+            <div class="kicker">Ontdek het binnenland</div>
+            <h2>Maak uw reis compleet</h2>
+
+            <p class="lead" style="margin-top:14px">
+              Ontdek het regenwoud, bijzondere rivieren,
+              historische plantages en de cultuur van Suriname.
+              Maak uw vakantie compleet met een dagtour
+              of meerdaagse reis door het binnenland.
+            </p>
+
+            <a class="btn g" href="#tours" style="margin-top:24px">
+              Bekijk onze tours
+            </a>
+          </div>
+
+          <div class="card">
+            <h3>Een onvergetelijke ervaring</h3>
+
+            <p style="color:var(--lei);margin-top:8px">
+              Van een ontdekkingstocht door Paramaribo
+              tot een meerdaags avontuur in het binnenland.
+              Wij helpen u graag bij het vinden van een tour
+              die aansluit op uw reisplannen.
+            </p>
+
+            <a class="btn o" href="#contact" style="margin-top:20px">
+              Vraag persoonlijk advies
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+    <!-- DIENSTEN -->
+    <section class="page" id="diensten">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Diensten</div>
+          <h1>Autoverhuur, verzekeringen en meer</h1>
+          <p class="lead" style="margin-top:14px">Alles wat uw reis compleet maakt.</p>
+        </div>
+      </div>
+
+      <section class="band">
+        <div class="wrap">
+          <h2 id="autoverhuur">Autoverhuur in Suriname</h2>
+
+          <p class="lead" style="margin-top:10px">
+            Alle auto's zijn automaat met airco. Ophalen en inleveren op
+            luchthaven Zanderij is gratis.
+          </p>
+
+          <div class="scroll" style="margin-top:24px">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Bijvoorbeeld</th>
+                  <th class="n">1 dag</th>
+                  <th class="n">7 dagen</th>
+                  <th class="n">vanaf 8 dagen</th>
+                  <th class="n">Borg</th>
+                </tr>
+              </thead>
+              <tbody id="carRows"></tbody>
+            </table>
+          </div>
+
+          <p class="note">
+            Per dag 100 km vrij, daarna € 0,30 per km.
+            Vanaf 4 weken extra 5% korting. Bijna alle auto's
+            hebben het stuur rechts. Tarieven en voorwaarden
+            kunnen wijzigen; neem contact op voor de actuele beschikbaarheid.
+          </p>
+
+          <div class="g2" style="margin-top:72px">
+            <div class="card">
+              <div class="ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+
+              <h3 id="reisverzekeringen">Reisverzekeringen</h3>
+              <p style="color:var(--lei);margin-top:8px">
+                Wij zijn agent van Europeesche Verzekeringen.
+                Doorlopend of kortlopend.
+              </p>
+
+              <ul class="ok">
+                <li><b>Reisverzekering:</b> medische kosten, diefstal, repatriëring, vervroegde terugreis</li>
+                <li><b>Annuleringsverzekering:</b> bij ziekte of overlijden van een naaste, onvrijwillige werkloosheid
+                  of plotselinge verhuizing</li>
+                <li><b>Tourist Travel Insurance:</b> voor buitenlandse gasten in Nederland</li>
+              </ul>
+            </div>
+
+            <div style="display:grid;gap:20px">
+              <div class="card">
+                <div class="ico">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="6" width="18" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2.5" />
+                    <path d="M7 9v.01M17 15v.01" />
+                  </svg>
+                </div>
+
+                <h3>Western Union</h3>
+                <p style="color:var(--lei);margin-top:8px">
+                  Geld overmaken naar familie? Dat kan bij ons op kantoor.
+                  Werkdagen van 11.00 tot 18.00 uur, zaterdag van
+                  13.00 tot 18.00 uur.
+                </p>
+              </div>
+
+              <div class="card">
+                <div class="ico">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 17h18M5 17l2-6h10l2 6" />
+                    <circle cx="8" cy="18" r="1.5" />
+                    <circle cx="16" cy="18" r="1.5" />
+                  </svg>
+                </div>
+
+                <h3>Vervoer van en naar de luchthaven</h3>
+                <p style="color:var(--lei);margin-top:8px">
+                  Wij regelen uw transfer in Suriname, zodat u bij
+                  aankomst direct wordt opgehaald.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="page" id="contact">
+      <div class="pagehead">
+        <div class="wrap">
+          <div class="crumb"><a href="#home">Home</a> › Contact</div>
+          <h1>Loop binnen, bel of app ons</h1>
+          <p class="lead" style="margin-top:14px">
+            Persoonlijk advies aan de balie in Amsterdam Zuidoost,
+            al sinds 1994.
+          </p>
+        </div>
+      </div>
+
+      <section class="band">
+        <div class="wrap g2">
+          <div class="card">
+            <h3>Ghabiang Travel</h3>
+
+            <p style="margin-top:12px">
+              Annie Romeinplein 50<br>
+              1103 JL Amsterdam Zuidoost
+            </p>
+
+            <div style="display:grid;gap:10px;margin-top:20px">
+              <div>
+                Telefoon:
+                <a href="tel:+31206002024"><b>020-6002024</b></a>
+              </div>
+              <div>
+                WhatsApp:
+                <a href="https://wa.me/31631952199"><b>06-31952199</b></a>
+              </div>
+              <div>
+                E-mail:
+                <a href="mailto:info@ghabiangtravel.nl"><b>info@ghabiangtravel.nl</b></a>
+              </div>
+            </div>
+
+            <a class="btn g" href="https://www.google.com/maps/search/?api=1&amp;query=Annie+Romeinplein+50+Amsterdam"
+              style="margin-top:24px">
+              Routebeschrijving
+            </a>
+
+            <p class="note">KvK Amsterdam 30092632</p>
+          </div>
+
+          <div class="card">
+            <h3>Openingstijden</h3>
+
+            <div class="scroll" style="margin-top:16px;border:0">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dag</th>
+                    <th>Reisbureau</th>
+                    <th>Western Union</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>Werkdagen</td>
+                    <td>10.00 – 18.00</td>
+                    <td>11.00 – 18.00</td>
+                  </tr>
+                  <tr>
+                    <td>Zaterdag</td>
+                    <td>11.00 – 18.00</td>
+                    <td>13.00 – 18.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="motto" style="margin-top:24px;padding:24px">
+              <q style="font-size:24px">
+                Wij beloven alleen wat wij waar kunnen maken!
+              </q>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+  <div class="wrap">
+    <div class="card">
+      <h2>Offerte aanvragen</h2>
+      <p style="margin-top:12px">
+        Vertel ons uw reisplannen. Uw e-mailprogramma wordt geopend
+        met de aanvraag aan Ghabiang Travel.
+      </p>
+
+      <form id="offerteForm" style="display:grid;gap:14px;margin-top:24px">
+        <label>
+          Waarvoor wilt u een offerte?
+          <select name="reis" required>
+            <option value="">Kies een onderwerp</option>
+            <option>Vliegtickets</option>
+            <option>Pakketreis</option>
+            <option>Hotel of vakantiehuis</option>
+            <option>Tour</option>
+            <option>Groepsreis</option>
+            <option>Autoverhuur</option>
+            <option>Reisverzekering</option>
+            <option>Visum of Entry Fee</option>
+            <option>Anders</option>
+          </select>
+        </label>
+
+        <label>
+          Uw naam
+          <input name="naam" autocomplete="name" required>
+        </label>
+
+        <label>
+          Uw e-mailadres
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+
+        <label>
+          Telefoonnummer (optioneel)
+          <input name="telefoon" type="tel" autocomplete="tel">
+        </label>
+
+        <label>
+          Vertel over uw plannen
+          <textarea name="wensen" rows="5" required></textarea>
+        </label>
+
+        <button class="btn r" type="submit">Aanvraag per e-mail versturen</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+      <!-- CONTACTMOGELIJKHEDEN -->
+      <section class="band">
+        <div class="wrap">
+          <div class="card">
+            <h2>Neem contact met ons op</h2>
+            <p style="margin-top:12px">
+              Heeft u een vraag over vliegtickets, pakketreizen,
+              tours, autoverhuur of een visumaanvraag?
+              Wij helpen u graag verder.
+            </p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+              <a class="btn r" href="mailto:info@ghabiangtravel.nl">
+                Stuur een e-mail
+              </a>
+              <a class="btn g" href="https://wa.me/31631952199">
+                Stuur een WhatsApp
+              </a>
+              <a class="btn o" href="tel:+31206002024">
+                Bel ons
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <a class="logo" href="#home" aria-label="Ghabiang Travel, naar de homepage">
+            <span class="tile" style="background:#fff;color:var(--jungle)">G<i></i></span>
+            <span class="wm">
+              <b style="color:#fff">Ghabiang</b>
+              <small style="color:var(--goud)">TRAVEL · SINDS 1994</small>
+            </span>
+          </a>
+          <p style="margin-top:16px">
+            Specialist in reizen van en naar Suriname en de Antillen.
+          </p>
+        </div>
+
+        <div>
+          <h4>Reizen</h4>
+          <a href="#vliegtickets">Vliegtickets</a><br>
+          <a href="#pakketreizen">Pakketreizen</a><br>
+          <a href="#toursbinnenland">Tours binnenland</a><br>
+          <a href="#groepsreizen">Groepsreizen</a>
+        </div>
+
+        <div>
+          <h4>Service</h4>
+          <a href="#visumenentry">Visum en Entry Fee</a><br>
+          <a href="#autoverhuur">Autoverhuur</a><br>
+          <a href="#reisverzekeringen">Reisverzekeringen</a><br>
+          <a href="#contact">Neem contact op</a>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          Annie Romeinplein 50<br>
+          1103 JL Amsterdam Zuidoost<br>
+          <a href="tel:+31206002024">020-6002024</a><br>
+          <a href="mailto:info@ghabiangtravel.nl">info@ghabiangtravel.nl</a>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <span>© Ghabiang Travel · KvK 30092632</span>
+        <span>
+          <a href="https://www.ghabiangtravel.nl/Boekingsvoorwaarden.htm">Boekingsvoorwaarden</a>
+          ·
+          <a href="mailto:info@ghabiangtravel.nl?subject=Privacyverklaring">Privacyverklaring opvragen</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/31631952199" aria-label="App ons via WhatsApp: 06-31952199">
+    <span class="c">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z" />
+        <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" />
+      </svg>
+    </span>
+    <span class="t">App ons</span>
+  </a>
+
+  <script src="sj/script.js" type="module"></script>
+</body>
+
+</html>
